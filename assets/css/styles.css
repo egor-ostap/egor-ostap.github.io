@@ -935,8 +935,8 @@ html.motion-off .qa__a-text .w { opacity: 1 !important; }
 .about__line:last-child { border-bottom: 2px solid var(--ink); }
 .about__n { padding-top: .3em; font: 500 12px/1.5 var(--font-mono); letter-spacing: .06em; opacity: .62; }
 .about__line p { font-size: clamp(18px, 1.3vw, 23px); line-height: 1.35; font-weight: 500; }
-.about__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); align-items: start; }
-.about__block { padding-top: 16px; border-top: 2px solid var(--ink); }
+.about__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); align-items: start; max-width: 40em; }
+.about__block { padding-top: 16px; }
 .about__block h3 { margin-bottom: 10px; font: 500 12px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
 .about__block p { font-size: clamp(16px, 1.1vw, 20px); line-height: 1.5; }
 .about__facts { display: flex; flex-wrap: wrap; gap: 9px; }
