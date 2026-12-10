@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Егор Остап — Python / AI Software Engineer</title>
+  <meta name="description" content="Егор Остап — Python / AI Software Engineer. С 2020 года: бэкенд, Telegram-боты, AI-сервисы и автоматизация. О себе, проекты, навыки и контакты.">
+  <meta name="theme-color" content="#2A41FF">
+  <meta property="og:title" content="Егор Остап — Python / AI Software Engineer">
+  <meta property="og:description" content="Бэкенд, Telegram-боты, AI-сервисы и автоматизация. Проекты, опыт, стек и контакты.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232A41FF'/%3E%3Crect x='19' y='7' width='7' height='18' rx='2' fill='%23FFC700'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=10">
+  <script>
+    (function (d) {
+      d.className += ' js';
+      setTimeout(function () { if (!window.CaretApp) d.classList.remove('js'); }, 2500);
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-en="Skip to content">К содержанию</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21 4 3 11l5 2 2 6 3-4 5 3z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol>
+  </svg>
+
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="На главную" data-en-aria-label="Home">
+      <span class="nav__word">[/dev]</span><span class="nav__block" aria-hidden="true"></span>
+    </a>
+    <nav class="nav__links" aria-label="Основная навигация" data-en-aria-label="Primary">
+      <span class="nav__marker" aria-hidden="true"></span>
+      <a href="#about" data-nav="about" data-en="About">О себе</a>
+      <a href="#build" data-nav="build" data-en="What I do">Что делаю</a>
+      <a href="#projects" data-nav="projects" data-en="Projects">Проекты</a>
+      <a href="#why" data-nav="why" data-en="Principles">Принципы</a>
+      <a href="#stack" data-nav="stack" data-en="Skills">Навыки</a>
+    </nav>
+    <button class="nav__lang" type="button" data-lang-toggle aria-label="Switch to English">EN</button>
+    <a class="nav__cta" href="#start" data-en="Write">Написать</a>
+    <button class="nav__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню" data-en-aria-label="Menu">
+      <span class="nav__menu-label" data-en="Menu">Меню</span>
+      <span class="nav__menu-bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__inner" aria-label="Мобильная навигация" data-en-aria-label="Mobile">
+      <a href="#about" data-menu="about"><span>01</span><b data-en="About">О себе</b></a>
+      <a href="#build" data-menu="build"><span>02</span><b data-en="What I do">Что делаю</b></a>
+      <a href="#projects" data-menu="projects"><span>03</span><b data-en="Projects">Проекты</b></a>
+      <a href="#why" data-menu="why"><span>04</span><b data-en="Principles">Принципы</b></a>
+      <a href="#stack" data-menu="stack"><span>05</span><b data-en="Key skills">Ключевые навыки</b></a>
+      <a href="#start" data-menu="start"><span>06</span><b data-en="Contacts">Контакты</b></a>
+    </nav>
+    <button class="menu__lang" type="button" data-lang-toggle aria-label="Switch to English">EN</button>
+  </div>
+
+  <main id="main">
+
+    <!-- 00 ─ HERO -->
+    <section class="sec sec--cobalt hero" id="top" data-sec="hero" data-caret="sun">
+      <div class="sec__paint" aria-hidden="true"></div>
+      <div class="wrap hero__wrap">
+        <div class="hero__top">
+          <div class="hero__badges">
+            <span class="badge" data-en="[Lexica Team]">[Lexica Team]</span>
+          </div>
+          <p class="kicker hero__kicker" data-rv data-en="Python / AI Software Engineer">Python / AI Software Engineer</p>
+          <h1 class="h1" data-rv="words"><span data-en="Egor">Егор</span><span class="caret-slot" id="slot-hero" data-caret="sun" aria-hidden="true"></span></h1>
+          <p class="lead hero__lead" data-rv style="--d:5" data-en="In development since 2020, I focus on backend systems, chatbots and AI-powered services.">В разработке с 2020 года, специализируюсь на разработке бэкенд-систем, чат-ботов и сервисов на базе AI.</p>
+          <div class="hero__cta" data-rv style="--d:8">
+            <a class="btn btn--sun" href="#projects"><span data-en="See projects">Смотреть проекты</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#start" data-en="Write to me">Написать</a>
+          </div>
+        </div>
+
+        <figure class="portrait hero__portrait" data-frame="portrait" data-rv style="--d:6">
+          <img class="portrait__img" src="assets/img/portrait.webp" alt="Портрет" data-en-alt="Portrait" width="800" height="800" loading="eager" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01 ─ ABOUT -->
+    <section class="sec sec--sun about" id="about" data-sec="about" data-caret="cobalt">
+      <div class="sec__paint" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="kicker" data-rv="type">01</p>
+        <h2 class="h2" data-rv="words"><span data-en="About">О себе</span><span class="caret-slot" id="slot-about" data-caret="cobalt" aria-hidden="true"></span></h2>
+
+        <div class="about__grid">
+          <div class="about__body">
+            <div class="about__text" data-rv>
+              <div class="about__line">
+                <span class="about__n">01</span>
+                <p data-en="I like streetball, volleyball and boards.">Люблю стритбол, волейбол и кататься на досках.</p>
+              </div>
+              <div class="about__line">
+                <span class="about__n">02</span>
+                <p data-en="I value open dialogue and people whose eyes light up about what they do.">Ценю открытый диалог и людей, у которых горят глаза от своего дела.</p>
+              </div>
+              <div class="about__line">
+                <span class="about__n">03</span>
+                <p data-en="I find inspiration in music, films, the aesthetics of nature and in people. Funny, unusual people — you are the best :)">Нахожу вдохновение в музыке, фильмах, эстетике природы, в проявлениях людей. Прикольные, необычные люди — вы лучшие)</p>
+              </div>
+            </div>
+            <div class="about__meta">
+              <div class="about__block" data-rv>
+                <h3 data-en="Areas of work">Сферы деятельности</h3>
+                <ul class="about__facts" aria-label="Сферы деятельности" data-en-aria-label="Areas of work">
+                  <li data-en="Cooking and pastry">Поварское, кондитерское дело</li>
+                  <li data-en="Entrepreneurship">Предпринимательство</li>
+                  <li data-en="Targeting and arbitrage">Таргет, арбитраж</li>
+                  <li data-en="Developer / systems analyst">Разработчик, системный аналитик</li>
+                </ul>
+              </div>
+              <div class="about__block" data-rv>
+                <h3 data-en="Education">Образование</h3>
+                <p data-en="I studied at Peter the Great St. Petersburg Polytechnic University, at the aerospace faculty. I do not launch rockets, but I still love space.">В Политехе учился на аэрокосмическом факультете. Ракеты в итоге не запускаю, но космос люблю.</p>
+              </div>
+            </div>
+          </div>
+          <aside class="about__side" data-rv>
+            <div class="stage stage--about" data-stage="about"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 ─ WHAT I DO -->
+    <section class="sec sec--vermilion build" id="build" data-sec="build" data-caret="paper">
+      <div class="sec__paint" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="kicker" data-rv="type">02</p>
+        <h2 class="h2" data-rv="words"><span data-en="What I do">Чем занимаюсь</span><span class="caret-slot" id="slot-build" data-caret="paper" aria-hidden="true"></span></h2>
+
+        <div class="build__grid">
+          <div class="svc-list" id="cap-list" role="group" aria-label="Направления" data-en-aria-label="Focus areas">
+            <button class="svc is-on" type="button" data-cap="0" aria-pressed="true">
+              <span class="svc__n">01</span>
+              <span class="svc__name"><span data-en="AI engineering">AI-инженерия</span><span class="caret-slot" data-caret="paper" aria-hidden="true"></span></span>
+            </button>
+            <button class="svc" type="button" data-cap="1" aria-pressed="false">
+              <span class="svc__n">02</span>
+              <span class="svc__name"><span data-en="Backend">Backend</span><span class="caret-slot" data-caret="paper" aria-hidden="true"></span></span>
+            </button>
+            <button class="svc" type="button" data-cap="2" aria-pressed="false">
+              <span class="svc__n">03</span>
+              <span class="svc__name"><span data-en="Telegram bots">Telegram-боты</span><span class="caret-slot" data-caret="paper" aria-hidden="true"></span></span>
+            </button>
+            <button class="svc" type="button" data-cap="3" aria-pressed="false">
+              <span class="svc__n">04</span>
+              <span class="svc__name"><span data-en="Automation">Автоматизация</span><span class="caret-slot" data-caret="paper" aria-hidden="true"></span></span>
+            </button>
+            <button class="svc" type="button" data-cap="4" aria-pressed="false">
+              <span class="svc__n">05</span>
+              <span class="svc__name"><span data-en="Integrations">Интеграции</span><span class="caret-slot" data-caret="paper" aria-hidden="true"></span></span>
+            </button>
+            <button class="svc" type="button" data-cap="5" aria-pressed="false">
+              <span class="svc__n">06</span>
+              <span class="svc__name"><span data-en="Data and analytics">Данные и аналитика</span><span class="caret-slot" data-caret="paper" aria-hidden="true"></span></span>
+            </button>
+          </div>
+
+          <aside class="build__side">
+            <div class="stage stage--svc" data-stage="capabilities"></div>
+            <div class="svc-detail" id="cap-detail" aria-live="polite">
+              <p class="svc-detail__text" id="cap-text">Встраиваю LLM в продукты: агенты, RAG, structured outputs, streaming.</p>
+              <p class="svc-detail__meta"><span id="cap-tags">OpenAI · Anthropic · prompt engineering</span></p>
+              <p class="svc-detail__eg" id="cap-example">Lexica — AI-агенты и автоматизация внутренних процессов.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 ─ PROJECTS -->
+    <section class="sec sec--ink projects" id="projects" data-sec="projects" data-caret="sun">
+      <div class="sec__paint" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="kicker" data-rv="type">03</p>
+        <h2 class="h2" data-rv="words"><span data-en="Projects">Проекты</span><span class="caret-slot" id="slot-projects" data-caret="sun" aria-hidden="true"></span></h2>
+
+        <div class="plates" id="plates">
+          <article class="plate" data-plate="0">
+            <figure class="plate__media">
+              <div class="plate__frame" data-frame="project-0">
+                <img class="plate__img" src="assets/img/projects-state.webp" alt="Ряд глянцевых блоков, как конвейер, на изумрудном фоне; один блок повёрнут боком" data-en-alt="A line of glossy blocks like a conveyor on an emerald background, one block turned sideways" width="1200" height="800" loading="lazy" decoding="async">
+              </div>
+            </figure>
+            <div class="plate__text">
+              <p class="plate__tag"><span>01 — <span data-en="Government">Государство</span></span><span data-en="Backend · analytics · bots">Backend · аналитика · боты</span></p>
+              <h3 class="plate__title"><span data-en="Government systems">Государственные системы</span><span class="caret-slot caret-slot--sm" data-caret="sun" aria-hidden="true"></span></h3>
+              <div class="proj-list">
+                <div class="proj">
+                  <div class="proj__top">
+                    <h4 class="proj__name" data-en="National genetic information database">Национальная база генетической информации</h4>
+                    <p class="proj__role" data-en="Backend developer">Backend-разработчик</p>
+                  </div>
+                  <p class="proj__text" data-en="A state system for storing genetic data. I developed APIs for classification and validation of data.">Государственная система хранения генетических данных. Разработка API для классификации и валидации данных.</p>
+                </div>
+                <div class="proj">
+                  <div class="proj__top">
+                    <h4 class="proj__name" data-en="TFOMS">ТФОМС</h4>
+                    <p class="proj__role" data-en="Developer / systems analyst">Разработчик / системный аналитик</p>
+                  </div>
+                  <p class="proj__text" data-en="Support and development of modules for the compulsory medical insurance information system.">Поддержка и разработка модулей информационной системы обязательного медицинского страхования.</p>
+                </div>
+                <div class="proj">
+                  <div class="proj__top">
+                    <h4 class="proj__name" data-en="Government project under NDA — Regional analytics">Государственный проект под NDA — Региональная аналитика</h4>
+                    <p class="proj__role" data-en="Analytics">Аналитика</p>
+                  </div>
+                  <p class="proj__text" data-en="Support and development of analytical dashboards for monitoring key regional indicators.">Поддержка и разработка аналитических дашбордов для мониторинга ключевых показателей региона.</p>
+                </div>
+                <div class="proj">
+                  <div class="proj__top">
+                    <h4 class="proj__name" data-en="Government project under NDA — Digital services for citizens">Государственный проект под NDA — Цифровые сервисы для граждан</h4>
+                    <p class="proj__role" data-en="Bots">Боты</p>
+                  </div>
+                  <p class="proj__text" data-en="Development of chatbots for processing citizen appeals on social media.">Разработка чат-ботов для обработки обращений граждан в социальных сетях.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="plate" data-plate="1">
+            <figure class="plate__media">
+              <div class="plate__frame" data-frame="project-1">
+                <img class="plate__img" src="assets/img/projects-insurance.webp" alt="Башня из розовых и кремовых глянцевых блоков на кобальтовом фоне" data-en-alt="A tower of pink and off-white glossy blocks on a cobalt background" width="1200" height="800" loading="lazy" decoding="async">
+              </div>
+            </figure>
+            <div class="plate__text">
+              <p class="plate__tag"><span>02 — <span data-en="Insurance">Страхование</span></span><span>Conversational AI</span></p>
+              <h3 class="plate__title"><span data-en="Insurance">Страхование</span><span class="caret-slot caret-slot--sm" data-caret="sun" aria-hidden="true"></span></h3>
+              <div class="proj-list">
+                <div class="proj">
+                  <div class="proj__top">
+                    <h4 class="proj__name" data-en="AlfaStrakhovanie-Life">АльфаСтрахование-Жизнь</h4>
+                    <p class="proj__role" data-en="Developer, Conversational AI">Разработчик, Conversational AI</p>
+                  </div>
+                  <p class="proj__text" data-en="Support and development of a customer support chatbot.">Поддержка и разработка чат-бота для клиентской поддержки.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="plate" data-plate="2">
+            <figure class="plate__media">
+              <div class="plate__frame" data-frame="project-2">
+                <img class="plate__img" src="assets/img/projects-ai.webp" alt="Пять глянцевых блоков кобальтового и аквамаринового цвета поднимаются ступенями на жёлтом фоне" data-en-alt="Five glossy cobalt and aqua blocks rising like steps on a sunflower-yellow background" width="1200" height="800" loading="lazy" decoding="async">
+              </div>
+            </figure>
+            <div class="plate__text">
+              <p class="plate__tag"><span>03 — <span data-en="AI and automation">AI и автоматизация</span></span><span data-en="Bots · LLM · data">Боты · LLM · данные</span></p>
+              <h3 class="plate__title"><span data-en="AI and automation">AI и автоматизация</span><span class="caret-slot caret-slot--sm" data-caret="sun" aria-hidden="true"></span></h3>
+
+              <div class="proj-company">
+                <div class="proj-company__head">
+                  <h4 class="proj-company__name">Lexica</h4>
+                  <p class="proj-company__role" data-en="Process automation">Автоматизация процессов</p>
+                </div>
+                <ul class="proj-tools" aria-label="Инструменты Lexica" data-en-aria-label="Lexica tools">
+                  <li><b>HR Assistant Bot</b><span data-en="Vacations, birthdays, onboarding and offboarding, meetings and other internal processes.">Отпуска, дни рождения, онбординг и оффбординг, встречи и другие внутренние процессы.</span></li>
+                  <li><b>Offer Generator Bot</b><span data-en="Preparing and approving offers.">Подготовка и согласование офферов.</span></li>
+                  <li><b>Project Parser Bot</b><span data-en="Parses vacancies from Telegram chats and matches them with employee CVs.">Разбирает вакансии из Telegram-чатов и сопоставляет их с резюме сотрудников.</span></li>
+                  <li><b>Jira Task Bot</b><span data-en="Creating Jira tasks right from the messenger.">Создание задач в Jira прямо из мессенджера.</span></li>
+                  <li><b>Scraper Bot</b><span data-en="Analysing the job market from Telegram channels.">Анализ рынка вакансий из Telegram-каналов.</span></li>
+                  <li><b>Fast Site</b><span data-en="Collecting leads at exhibitions and generating online business cards.">Сбор лидов на выставках и генерация онлайн-визиток.</span></li>
+                </ul>
+              </div>
+
+              <div class="proj-company">
+                <div class="proj-company__head">
+                  <h4 class="proj-company__name">AIVA</h4>
+                  <p class="proj-company__role" data-en="Developer">Разработчик</p>
+                </div>
+                <p class="proj-company__text" data-en="Preparing datasets for machine learning. Automating the review of labelling tasks.">Подготовка датасетов для машинного обучения. Автоматизация проверки заданий по разметке.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 04 ─ PRINCIPLES -->
+    <section class="sec sec--emerald why" id="why" data-sec="why" data-caret="vermilion">
+      <div class="sec__paint" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="why__grid">
+          <div class="why__main">
+            <p class="kicker" data-rv="type">04</p>
+            <h2 class="h2" data-rv="words"><span data-en="Complex isn't always good.">Сложно — не всегда хорошо</span><span class="caret-slot" id="slot-why" data-caret="vermilion" aria-hidden="true"></span></h2>
+            <p class="lead" data-rv style="--d:5" data-en="I like systems that can be explained on your fingers. So I remove what is unnecessary first, and write code after that.">Люблю, когда систему можно объяснить на пальцах. Поэтому сначала убираю лишнее, а потом пишу код.</p>
+
+            <div class="why__body">
+              <article class="principle" data-rv>
+                <span class="principle__n">01</span>
+                <h3 class="h3" data-en="If a task has to be done more than twice, automate it.">Если задачу нужно делать больше двух раз — её стоит автоматизировать.</h3>
+                <p data-en="Routine should cost once, not every day.">Рутина должна стоить один раз, а не каждый день.</p>
+              </article>
+              <article class="principle" data-rv>
+                <span class="principle__n">02</span>
+                <h3 class="h3" data-en="Simple beats clever.">Простое лучше умного.</h3>
+                <p data-en="If a solution can be explained in a minute, it is easier to maintain.">Если решение можно объяснить за минуту, его проще поддерживать.</p>
+              </article>
+            </div>
+          </div>
+
+          <aside class="why__side">
+            <div class="stage stage--wall" data-stage="wall"></div>
+            <div class="scope" id="scope" aria-label="Типичный первый объём, до и после" data-en-aria-label="A typical first scope, before and after">
+              <div class="scope__col">
+                <p class="scope__head" data-en="Kept">Остаётся</p>
+                <ul class="scope__kept" id="scope-kept">
+                  <li data-en="Clear task">Понятная задача</li>
+                  <li data-en="Simple solution">Простое решение</li>
+                  <li data-en="Working result">Работающий результат</li>
+                </ul>
+              </div>
+              <div class="scope__col scope__col--del">
+                <p class="scope__head" data-en="Deleted">Удаляется</p>
+                <ul class="scope__del" id="scope-del">
+                  <li data-en="hype">хайп</li>
+                  <li data-en="magic">магия</li>
+                  <li data-en="extra dependencies">лишние зависимости</li>
+                  <li data-en="we'll refactor later">«потом отрефакторим»</li>
+                  <li data-en="a dashboard for a dashboard">дашборд ради дашборда</li>
+                  <li data-en="microservices from day one">микросервисы на старте</li>
+                  <li data-en="complex abstractions">сложные абстракции</li>
+                  <li data-en="that's how it's done">«так принято»</li>
+                  <li data-en="copy-paste">копипаста</li>
+                  <li data-en="manual reports">ручные отчёты</li>
+                  <li data-en="ten frameworks">десять фреймворков</li>
+                  <li data-en="a make-it-pretty button">кнопка «сделать красиво»</li>
+                </ul>
+              </div>
+            </div>
+            <button class="scope__hint" id="scope-hint" type="button" aria-live="polite" disabled>
+              <span class="hint-key">Крутите дальше. Или нажмите <kbd>Backspace</kbd>, чтобы удалить последние пять самим.</span>
+              <span class="hint-tap">Крутите дальше. Или нажмите здесь, чтобы удалить последние пять.</span>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 ─ STACK -->
+    <section class="sec sec--paper stack" id="stack" data-sec="stack" data-caret="cobalt">
+      <div class="sec__paint" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="kicker" data-rv="type">05</p>
+        <h2 class="h2" data-rv="words"><span data-en="Key skills">Ключевые навыки</span><span class="caret-slot" id="slot-stack" data-caret="cobalt" aria-hidden="true"></span></h2>
+
+        <div class="tiers tiers--stack" id="stack-grid">
+          <article class="tier" data-tier="0" tabindex="0">
+            <div class="tier__stack" data-stack="0" aria-hidden="true"></div>
+            <p class="tier__name" data-en="AI Engineering &amp; LLM">AI Engineering &amp; LLM</p>
+            <ul class="tag-list">
+              <li class="tag">OpenAI</li><li class="tag">Anthropic</li><li class="tag">LLM API</li><li class="tag">prompt engineering</li><li class="tag">function calling</li><li class="tag">structured outputs</li><li class="tag">streaming</li><li class="tag">AI Agents</li><li class="tag">RAG</li><li class="tag">embeddings</li><li class="tag">semantic search</li><li class="tag">OpenCode</li><li class="tag">Claude Code</li><li class="tag">Cursor</li><li class="tag">ChatGPT</li><li class="tag">AI-driven workflows</li><li class="tag">AI-assisted development</li><li class="tag">automation</li>
+            </ul>
+          </article>
+
+          <article class="tier" data-tier="1" tabindex="0">
+            <div class="tier__stack" data-stack="1" aria-hidden="true"></div>
+            <p class="tier__name" data-en="Backend &amp; languages">Backend и языки</p>
+            <ul class="tag-list">
+              <li class="tag">Python</li><li class="tag">Node.js</li><li class="tag">FastAPI</li><li class="tag">Flask</li><li class="tag">Express.js</li><li class="tag">asyncio</li><li class="tag">Pydantic</li><li class="tag">REST API</li><li class="tag">WebSocket</li><li class="tag">TypeScript</li><li class="tag">JavaScript</li><li class="tag">SQL</li>
+            </ul>
+          </article>
+
+          <article class="tier" data-tier="2" tabindex="0">
+            <div class="tier__stack" data-stack="2" aria-hidden="true"></div>
+            <p class="tier__name" data-en="Data &amp; storage">Данные и хранение</p>
+            <ul class="tag-list">
+              <li class="tag">PostgreSQL</li><li class="tag">MS SQL Server</li><li class="tag">MySQL</li><li class="tag">SQLite</li><li class="tag">MongoDB</li><li class="tag">Redis</li><li class="tag">SQLAlchemy</li><li class="tag">Alembic</li><li class="tag">pandas</li><li class="tag">NumPy</li><li class="tag">Apache Superset</li><li class="tag">Metabase</li>
+            </ul>
+          </article>
+
+          <article class="tier" data-tier="3" tabindex="0">
+            <div class="tier__stack" data-stack="3" aria-hidden="true"></div>
+            <p class="tier__name" data-en="Bots &amp; automation">Боты и автоматизация</p>
+            <ul class="tag-list">
+              <li class="tag">aiogram</li><li class="tag">Telethon</li><li class="tag">Telegram Bot API</li><li class="tag">Telegram Web Apps</li><li class="tag">Rasa NLU</li><li class="tag">RabbitMQ</li><li class="tag">Kafka</li><li class="tag">Redis Pub/Sub</li><li class="tag">SOAP</li><li class="tag">event-driven</li>
+            </ul>
+          </article>
+
+          <article class="tier" data-tier="4" tabindex="0">
+            <div class="tier__stack" data-stack="4" aria-hidden="true"></div>
+            <p class="tier__name" data-en="Frontend &amp; infrastructure">Frontend и инфраструктура</p>
+            <ul class="tag-list">
+              <li class="tag">React</li><li class="tag">Next.js</li><li class="tag">Vite</li><li class="tag">Tailwind CSS</li><li class="tag">Jinja2</li><li class="tag">Docker</li><li class="tag">Docker Compose</li><li class="tag">Linux</li><li class="tag">Bash</li><li class="tag">Nginx</li><li class="tag">GitHub Actions</li><li class="tag">GitLab CI/CD</li><li class="tag">AWS S3</li><li class="tag">Boto3</li>
+            </ul>
+          </article>
+
+          <article class="tier" data-tier="5" tabindex="0">
+            <div class="tier__stack" data-stack="5" aria-hidden="true"></div>
+            <p class="tier__name" data-en="Quality &amp; practice">Качество и практики</p>
+            <ul class="tag-list">
+              <li class="tag">pytest</li><li class="tag">Postman</li><li class="tag">Selenium</li><li class="tag">automated testing</li><li class="tag">debugging</li><li class="tag">Git</li><li class="tag">code review</li><li class="tag">API design</li><li class="tag">production support</li>
+            </ul>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 07 ─ CONTACTS -->
+    <section class="sec sec--cobalt2 start" id="start" data-sec="start" data-caret="sun">
+      <div class="sec__paint" aria-hidden="true"></div>
+      <div class="wrap">
+        <h2 class="h2" data-rv="words"><span data-en="Contacts">Контакты</span><span class="caret-slot" id="slot-start" data-caret="sun" aria-hidden="true"></span></h2>
+        <p class="lead" data-rv style="--d:5" data-en="Write on Telegram or by email. I usually reply within a working day.">Напишите в Telegram или на почту. Обычно отвечаю в течение рабочего дня.</p>
+
+        <div class="contacts" data-rv style="--d:7">
+          <a class="contact" href="https://t.me/egor_ostap">
+            <span class="contact__ico" aria-hidden="true"><svg class="ico"><use href="#i-tg"/></svg></span>
+            <span class="contact__label">Telegram</span>
+            <span class="contact__value">@egor_ostap</span>
+          </a>
+          <a class="contact" href="mailto:shake90@mail.ru">
+            <span class="contact__ico" aria-hidden="true"><svg class="ico"><use href="#i-mail"/></svg></span>
+            <span class="contact__label" data-en="Email">Почта</span>
+            <span class="contact__value">shake90@mail.ru</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot" id="footer" data-sec="footer">
+    <div class="wrap">
+      <div class="foot__cols">
+        <nav class="foot__nav" aria-label="Навигация в футере" data-en-aria-label="Footer">
+          <a href="#about" data-en="About">О себе</a>
+          <a href="#build" data-en="What I do">Что я делаю</a>
+          <a href="#projects" data-en="Projects">Проекты</a>
+          <a href="#why" data-en="Principles">Принципы</a>
+          <a href="#stack" data-en="Key skills">Ключевые навыки</a>
+          <a href="#start" data-en="Contacts">Контакты</a>
+        </nav>
+      </div>
+
+      <div class="foot__base">
+        <p>© 2026</p>
+        <div class="foot__toggles">
+          <button class="toggle" id="motion-toggle" type="button" aria-pressed="true"><span class="toggle__box" aria-hidden="true"></span><span data-en="Motion">Motion</span> <b data-en="on">вкл</b></button>
+          <button class="toggle" id="webgl-toggle" type="button" aria-pressed="true"><span class="toggle__box" aria-hidden="true"></span><span>3D</span> <b data-en="on">вкл</b></button>
+          <button class="toggle" type="button" data-lang-toggle aria-label="Switch to English">EN</button>
+          <a class="toggle toggle--link" href="#top"><span data-en="Back to top">Наверх</span> <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/three.caret.min.js"></script>
+  <script src="assets/js/i18n.js?v=9"></script>
+  <script src="assets/js/app.js?v=9"></script>
+  <script src="assets/js/scene.js?v=9"></script>
+</body>
+</html>
+
+
+
+
+
