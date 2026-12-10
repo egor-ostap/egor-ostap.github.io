@@ -396,46 +396,85 @@
     SHAPES[st.capability](t, u);
   }
 
-  /* ---------- 01b about: the caret alone ---------- */
-  /* ---------- 01b about: four icons for the four areas ---------- */
+  /* ---------- 01b about: a carousel of favourite things ---------- */
+  // [dx, dy, dz, w, h, d, color, yaw, pitch, roll] in units, y from the plinth top
+  var ABOUT = [
+    [ // basketball
+      [0, 0.17, 0, 0.34, 0.34, 0.34, PAL.vermilion],
+      [0, 0.17, 0.18, 0.36, 0.028, 0.03, PAL.ink],
+      [0, 0.17, -0.18, 0.36, 0.028, 0.03, PAL.ink],
+      [0, 0.17, 0.21, 0.028, 0.36, 0.03, PAL.ink],
+      [0.18, 0.17, 0, 0.03, 0.36, 0.36, PAL.ink]
+    ],
+    [ // skateboard
+      [0, 0.14, 0, 0.6, 0.07, 0.16, PAL.vermilion],
+      [-0.31, 0.155, 0, 0.13, 0.06, 0.14, PAL.vermilion, 0, 0, 0.32],
+      [0.31, 0.155, 0, 0.13, 0.06, 0.14, PAL.vermilion, 0, 0, -0.32],
+      [-0.18, 0.045, 0, 0.07, 0.09, 0.12, PAL.ink],
+      [0.18, 0.045, 0, 0.07, 0.09, 0.12, PAL.ink]
+    ],
+    [ // vinyl
+      [-0.06, 0.23, -0.02, 0.46, 0.46, 0.04, PAL.cobalt],
+      [0.1, 0.23, 0.045, 0.36, 0.36, 0.04, PAL.ink],
+      [0.1, 0.23, 0.08, 0.12, 0.12, 0.04, PAL.vermilion],
+      [0.1, 0.23, 0.115, 0.035, 0.035, 0.03, PAL.sun]
+    ],
+    [ // mountain
+      [0, 0.09, 0, 0.5, 0.18, 0.4, PAL.emerald],
+      [0, 0.25, 0, 0.34, 0.16, 0.32, PAL.emerald],
+      [0, 0.39, 0, 0.2, 0.12, 0.24, PAL.emerald],
+      [0, 0.48, 0, 0.13, 0.06, 0.16, PAL.paper]
+    ],
+    [ // clapperboard
+      [0, 0.16, 0, 0.38, 0.32, 0.05, PAL.ink],
+      [0, 0.15, 0.035, 0.3, 0.24, 0.03, PAL.paper],
+      [0, 0.34, 0, 0.42, 0.08, 0.07, PAL.ink],
+      [-0.14, 0.34, 0.05, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6],
+      [0, 0.34, 0.05, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6],
+      [0.14, 0.34, 0.05, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6]
+    ],
+    [ // rocket
+      [0, 0.2, 0, 0.16, 0.4, 0.16, PAL.paper],
+      [0, 0.45, 0, 0.16, 0.12, 0.16, PAL.vermilion],
+      [-0.13, 0.12, 0, 0.06, 0.18, 0.1, PAL.cobalt],
+      [0.13, 0.12, 0, 0.06, 0.18, 0.1, PAL.cobalt],
+      [0, 0.3, 0.09, 0.08, 0.08, 0.03, PAL.cobalt]
+    ]
+  ];
+  var ABOUT_A = [Math.PI / 3, Math.PI * 2 / 3, Math.PI, -Math.PI / 3, -Math.PI / 2, 0];
+
+  function aboutPart(b, ox, oy, oz, yaw, p, u) {
+    var c = Math.cos(yaw), s = Math.sin(yaw);
+    putG(b,
+      ox + (p[0] * c + p[2] * s) * u,
+      oy + p[1] * u,
+      oz + (-p[0] * s + p[2] * c) * u,
+      p[3] * u, p[4] * u, p[5] * u, p[6],
+      yaw + (p[7] || 0), p[8] || 0, p[9] || 0);
+  }
+
   function fAbout(t, st, motion, px, py) {
     setCaret(App.caret(), t, 0.36, 0.16, motion, px, py);
     if (st.phase !== 'work') return;
     var r = App.stage('about');
     if (r.w <= 0) return;
-    var u = Math.min(r.w / 3.1, r.h / 2.6) * (r.h < 240 ? 0.82 : 1);
-    setGroup(r.x + r.w / 2, r.y + r.h / 2,
-      motion ? -0.18 + (px - 0.5) * 0.3 : -0.18,
-      0.25 + (motion ? (py - 0.5) * 0.12 : 0));
-    var B = blocks, y = 0.1 * Math.sin(t * 1.4);
+    var u = Math.min(r.w / 3.1, r.h / 1.5);
+    var sway = motion ? Math.sin(t * 0.24) * 0.55 : 0.2;
+    setGroup(r.x + r.w / 2, r.y + r.h / 2 + 0.29 * u,
+      -0.12 + sway + (motion ? (px - 0.5) * 0.22 : 0),
+      0.26 + (motion ? (py - 0.5) * 0.12 : 0));
 
-    // screen: developer / systems analyst
-    putG(B[1], -0.92 * u, 0.42 * u + y, 0, 0.62 * u, 0.4 * u, 0.12 * u, PAL.cobalt);
-    putG(B[2], -0.92 * u, 0.42 * u + y, 0.05 * u, 0.48 * u, 0.28 * u, 0.08 * u, PAL.paper);
-    putG(B[3], -0.92 * u, 0.17 * u + y, 0, 0.2 * u, 0.05 * u, 0.06 * u, PAL.paper);
-    putG(B[4], -0.74 * u, 0.44 * u + y, 0.09 * u, 0.06 * u, 0.14 * u, 0.06 * u, PAL.sun);
-    putG(B[5], -1.04 * u, 0.38 * u + y, 0.09 * u, 0.1 * u, 0.05 * u, 0.06 * u, PAL.vermilion);
+    putG(blocks[1], 0, -0.02 * u, 0, 2.22 * u, 0.08 * u, 1.77 * u, PAL.cobalt);
+    putG(blocks[2], 0, 0.06 * u, 0, 2.1 * u, 0.12 * u, 1.65 * u, PAL.paper);
 
-    // whisk
-    putG(B[6], 0.92 * u, 0.16 * u + y, 0, 0.07 * u, 0.7 * u, 0.07 * u, PAL.cobalt);
-    for (var j = 0; j < 3; j++) {
-      putG(B[7 + j], (0.92 + (j - 1) * 0.1) * u, 0.58 * u + y, 0, 0.07 * u, 0.34 * u, 0.07 * u, PAL.vermilion, 0, 0, (j - 1) * 0.4);
-    }
-
-    // chart
-    for (var k = 0; k < 3; k++) {
-      var hh = 0.16 + k * 0.12;
-      putG(B[10 + k], (-1.08 + k * 0.2) * u, (-0.86 + hh / 2) * u + y, 0, 0.14 * u, hh * u, 0.14 * u, k === 2 ? PAL.sun : PAL.emerald);
-    }
-
-    // target: three square rings
-    for (var ring = 0; ring < 3; ring++) {
-      var size = (0.54 - ring * 0.15) * u, tk = 0.055 * u, cx = 0.92 * u, cy = -0.78 * u;
-      var col = ring === 0 ? PAL.paper : ring === 1 ? PAL.sun : PAL.vermilion;
-      putG(B[13 + ring * 4], cx, cy - size / 2, 0, size, tk, tk, col);
-      putG(B[14 + ring * 4], cx, cy + size / 2, 0, size, tk, tk, col);
-      putG(B[15 + ring * 4], cx - size / 2, cy, 0, tk, size, tk, col);
-      putG(B[16 + ring * 4], cx + size / 2, cy, 0, tk, size, tk, col);
+    var n = 3, i, j, a, cx, cz, cy, oyaw;
+    for (i = 0; i < 6; i++) {
+      a = ABOUT_A[i];
+      cx = Math.cos(a) * 0.8 * u;
+      cz = Math.sin(a) * 0.52 * u;
+      cy = 0.12 * u + (motion ? 0.012 * u * (1 + Math.sin(t * 1.5 + i)) : 0);
+      oyaw = motion ? Math.sin(t * 0.9 + i) * 0.06 : 0;
+      for (j = 0; j < ABOUT[i].length; j++) aboutPart(blocks[n++], cx, cy, cz, oyaw, ABOUT[i][j], u);
     }
   }
 
