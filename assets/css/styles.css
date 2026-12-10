@@ -188,12 +188,12 @@ a { color: inherit; }
 }
 
 .sec--cobalt  { --bg: var(--cobalt);    --fg: var(--paper); --prev: var(--cobalt);    --acc: var(--sun); }
-.sec--sun     { --bg: var(--sun);       --fg: var(--ink);   --prev: var(--cobalt);    --acc: var(--cobalt); }
-.sec--vermilion { --bg: var(--vermilion); --fg: var(--ink); --prev: var(--sun);       --acc: var(--paper); }
-.sec--emerald { --bg: var(--emerald);   --fg: var(--ink);   --prev: var(--vermilion); --acc: var(--sun); }
-.sec--ink     { --bg: var(--ink);       --fg: var(--paper); --prev: var(--emerald);   --acc: var(--sun); }
+.sec--sun     { --bg: var(--sun);       --fg: var(--ink);   --prev: var(--ink);       --acc: var(--cobalt); }
+.sec--vermilion { --bg: var(--vermilion); --fg: var(--ink); --prev: var(--emerald);   --acc: var(--paper); }
+.sec--emerald { --bg: var(--emerald);   --fg: var(--ink);   --prev: var(--cobalt);    --acc: var(--sun); }
+.sec--ink     { --bg: var(--ink);       --fg: var(--paper); --prev: var(--vermilion); --acc: var(--sun); }
 .sec--pink    { --bg: var(--pink);      --fg: var(--ink);   --prev: var(--ink);       --acc: var(--cobalt); }
-.sec--paper   { --bg: var(--paper);     --fg: var(--ink);   --prev: var(--emerald);   --acc: var(--vermilion); }
+.sec--paper   { --bg: var(--paper);     --fg: var(--ink);   --prev: var(--sun);       --acc: var(--vermilion); }
 .sec--cobalt2 { --bg: var(--cobalt);    --fg: var(--paper); --prev: var(--paper);     --acc: var(--sun); }
 
 /* ---------- reveal ---------- */
@@ -506,7 +506,7 @@ a { color: inherit; }
 .delivers__list li { display: flex; align-items: baseline; gap: .7em; }
 .delivers__list li::before { content: ""; flex: none; width: .62em; height: .62em; border-radius: .1em; background: var(--cobalt); }
 /* extra run-out so the scope wall stays pinned while it deletes */
-.sec--emerald { padding-bottom: calc(clamp(80px, 11vh, 140px) + 20vh); }
+.sec--sun { padding-bottom: calc(clamp(80px, 11vh, 140px) + 20vh); }
 
 .scope {
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px clamp(20px, 2.4vw, 40px);
@@ -853,13 +853,13 @@ html.motion-off .qa__a-text .w { opacity: 1 !important; }
    Personal site additions — Egor Ostap
    ========================================================================== */
 
-/* the page order: cobalt, sun, vermilion, ink, emerald, paper, cobalt */
-.sec--sun     { --prev: var(--cobalt); }
-.sec--vermilion { --prev: var(--sun); }
+/* the page order: cobalt, emerald, vermilion, ink, sun, paper, cobalt */
+.sec--emerald { --prev: var(--cobalt); }
+.sec--vermilion { --prev: var(--emerald); }
 .sec--ink     { --prev: var(--vermilion); }
-.sec--emerald { --prev: var(--ink); }
-.sec--pink    { --prev: var(--emerald); }
-.sec--paper   { --prev: var(--emerald); }
+.sec--sun     { --prev: var(--ink); }
+.sec--pink    { --prev: var(--ink); }
+.sec--paper   { --prev: var(--sun); }
 .sec--cobalt2 { --prev: var(--paper); }
 .sec--pink { padding-bottom: calc(clamp(80px, 11vh, 140px) + 20vh); }
 
