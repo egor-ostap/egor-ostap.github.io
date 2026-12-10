@@ -14,9 +14,9 @@ python -m http.server 8765
 
 ## Публикация
 
-Сайт живёт на GitHub Pages: https://egor-ostap.github.io/site-card/
+Сайт живёт на GitHub Pages: https://egor-ostap.github.io/
 
-Обновление — коммит и push в ветку `main` репозитория `egor-ostap/site-card`; GitHub пересобирает страницу за минуту. Папки `docs/`, `ref/`, `tools/` в репозиторий не попадают.
+Обновление — коммит и push в ветку `main` репозитория `egor-ostap/egor-ostap.github.io`; GitHub пересобирает страницу за минуту. Папки `docs/`, `ref/`, `tools/` в репозиторий не попадают.
 
 ## Что внутри
 
