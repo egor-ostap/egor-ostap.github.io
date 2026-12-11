@@ -42,6 +42,7 @@
     phase: 'land',
     capability: 0,
     project: 0,
+    projectPoke: [0, 0, 0],
     stack: 0,
     wall: { p: 0, extras: 5, popSerial: 0, popIndex: -1 },
     caretKey: '',
@@ -445,6 +446,11 @@
     if (i >= 0 && i !== state.project) setProject(i);
   }
   setProject(0);
+  $$('.plate__frame').forEach(function (f, i) {
+    f.addEventListener('click', function () {
+      state.projectPoke[i] = (state.projectPoke[i] || 0) + 1;
+    });
+  });
 
   /* ---------- 05 principles: the scope wall ---------- */
   var scopeEl = $('#scope');

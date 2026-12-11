@@ -164,6 +164,7 @@
     this.k = 170; this.cdamp = 17; this.kh = 430; this.ch = 31; this.rk = 10;
     this.spin = 0; this.spinV = 0;
     this.used = false; this.want = false; this.wait = 0;
+    this.instant = false;
     this.gone = false;        // wall: already deleted, so it only pops once
     this.life = 0; this.max = 1; this.size = 6;   // dust
     this.blink = false; this.typing = false;
@@ -478,24 +479,130 @@
     }
   }
 
-  /* ---------- 03 projects: crop marks around the active plate ---------- */
+  /* ---------- 03 projects: three live scenes inside the project frames ---------- */
+  var projectsEl = document.getElementById('projects');
+  var project3dOn = false;
+  function setProject3d(on) {
+    on = !!on;
+    if (on === project3dOn) return;
+    project3dOn = on;
+    if (projectsEl) projectsEl.classList.toggle('is-3d', on);
+  }
+
+  var pokeSeen = [0, 0, 0], pokeAt = [-10, -10, -10];
+  function projectPokeAge(i, t, motion, x, y, col) {
+    var serial = (App.state.projectPoke && App.state.projectPoke[i]) || 0;
+    if (serial !== pokeSeen[i]) {
+      pokeSeen[i] = serial;
+      pokeAt[i] = t;
+      if (motion) spawnDust(x, y, 10, col, 8, 380);
+    }
+    return motion ? t - pokeAt[i] : -1;
+  }
+  function pokeWave(age, delay, dur) {
+    var a = age - delay;
+    if (a < 0 || a > dur) return 0;
+    return Math.sin((a / dur) * Math.PI);
+  }
+
+  function projectGroup(r, t, st, motion, px, py, idx) {
+    var u = Math.min(r.w / 3.2, r.h / 2.2);
+    var sway = motion ? Math.sin(t * 0.32 + idx * 1.7) * 0.04 : 0;
+    var tilt = motion ? Math.sin(t * 0.44 + idx) * 0.022 : 0;
+    setGroup(
+      r.x + r.w / 2,
+      r.y + r.h / 2 + u * 0.08,
+      -0.3 + sway + (motion ? (px - 0.5) * 0.22 : 0) + (st.project === idx ? 0.03 : 0),
+      0.16 + tilt + (motion ? (py - 0.5) * 0.1 : 0)
+    );
+    return u;
+  }
+
+  function sceneConveyor(r, t, st, motion, px, py) {
+    var u = projectGroup(r, t, st, motion, px, py, 0);
+    var B = blocks;
+    var inst = !(r.y + r.h > -80 && r.y < VH + 80);
+    var age = projectPokeAge(0, t, motion, r.x + r.w / 2, r.y + r.h / 2, PAL.vermilion);
+    var cols = [PAL.paper, PAL.paper, PAL.paper, PAL.vermilion, PAL.sun, PAL.paper, PAL.paper];
+    var baseX = -1.12 * u, stepX = 0.37 * u, rowY = 0.02 * u;
+    var i, x, y, hop, sz, yaw;
+    for (i = 0; i < 7; i++) {
+      x = baseX + i * stepX;
+      sz = i === 4 ? 0.24 * u : 0.34 * u;
+      hop = pokeWave(age, i * 0.035, 0.62) * 0.18 * u;
+      y = rowY + hop + (motion ? Math.sin(t * 1.1 + i * 0.55) * 0.018 * u : 0);
+      yaw = i === 3 ? 0.4 + (motion ? Math.sin(t * 0.75) * 0.55 : 0.25) + pokeWave(age, 0, 0.78) * 1.25 : 0.32;
+      putG(B[10 + i], x, y, 0, sz, sz, sz * (i === 4 ? 0.9 : 1), cols[i], yaw);
+    }
+    var redX = baseX + 3 * stepX;
+    var redHop = pokeWave(age, 0, 0.78) * 0.18 * u;
+    var redYaw = 0.4 + (motion ? Math.sin(t * 0.75) * 0.55 : 0.25) + pokeWave(age, 0, 0.78) * 1.25;
+    putG(B[17], redX + 0.07 * u, rowY + 0.19 * u + redHop, 0.02 * u, 0.2 * u, 0.2 * u, 0.2 * u, PAL.vermilion, redYaw + 0.7);
+    var travel = motion ? ((t * 0.16) % 2 + 2) % 2 : 0.42;
+    var ph = travel < 1 ? travel : 2 - travel;
+    var rx = -1.18 * u + ph * 2.56 * u;
+    var ry = rowY + 0.4 * u + Math.sin(ph * Math.PI) * 0.34 * u + pokeWave(age, 0.05, 0.6) * 0.2 * u;
+    putG(B[18], rx, ry, 0.1 * u, 0.22 * u, 0.22 * u, 0.22 * u, PAL.sun, t * 1.8 + ph * Math.PI);
+    for (var j = 0; j < 9; j++) B[10 + j].instant = inst;
+  }
+
+  function sceneTower(r, t, st, motion, px, py) {
+    var u = projectGroup(r, t, st, motion, px, py, 1);
+    var B = blocks;
+    var inst = !(r.y + r.h > -80 && r.y < VH + 80);
+    var age = projectPokeAge(1, t, motion, r.x + r.w / 2, r.y + r.h / 2 - 0.18 * u, PAL.emerald);
+    var bob = motion ? Math.sin(t * 1.7) * 0.012 * u : 0;
+    var topHop = pokeWave(age, 0, 0.8) * 0.3 * u;
+    var topYaw = pokeWave(age, 0, 0.8) * 1.3;
+    var jolt = pokeWave(age, 0.05, 0.7) * 0.06 * u;
+    putG(B[24], 0, -0.46 * u + jolt, 0, 1.0 * u, 0.3 * u, 0.55 * u, PAL.pink);
+    putG(B[25], -0.23 * u, -0.28 * u + jolt, 0, 0.38 * u, 0.3 * u, 0.44 * u, PAL.paper);
+    putG(B[26], 0.2 * u, -0.28 * u + jolt, 0.01 * u, 0.4 * u, 0.3 * u, 0.44 * u, PAL.pink);
+    putG(B[27], 0.01 * u, -0.09 * u + jolt, 0, 0.36 * u, 0.28 * u, 0.4 * u, PAL.paper);
+    putG(B[28], -0.03 * u, 0.08 * u + jolt, 0, 0.32 * u, 0.26 * u, 0.36 * u, PAL.pink);
+    putG(B[29], 0.03 * u, 0.26 * u + bob + topHop + jolt, 0, 0.26 * u, 0.24 * u, 0.3 * u, PAL.emerald, topYaw);
+    var a = (motion ? t * 0.8 : 0.6) + 0.4;
+    putG(B[30], Math.cos(a) * 0.68 * u, 0.08 * u + (motion ? Math.sin(t * 1.3) * 0.03 * u : 0), Math.sin(a) * 0.3 * u, 0.13 * u, 0.13 * u, 0.13 * u, PAL.paper, a * 1.6);
+    for (var j = 0; j < 7; j++) B[24 + j].instant = inst;
+  }
+
+  function sceneSteps(r, t, st, motion, px, py) {
+    var u = projectGroup(r, t, st, motion, px, py, 2);
+    var B = blocks;
+    var inst = !(r.y + r.h > -80 && r.y < VH + 80);
+    var age = projectPokeAge(2, t, motion, r.x + r.w / 2, r.y + r.h / 2, PAL.vermilion);
+    var cycle = motion ? ((t * 0.18) % 2 + 2) % 2 : 0.42;
+    var ph = cycle < 1 ? cycle : 2 - cycle;
+    var pos = ph * 4, lit = Math.round(pos);
+    var cols = [PAL.cobalt, PAL.emerald, PAL.cobalt, PAL.emerald, PAL.paper];
+    var xs = [-0.9, -0.45, 0, 0.45, 0.9];
+    var ys = [-0.4, -0.2, 0, 0.2, 0.4];
+    var i, x, y;
+    for (i = 0; i < 5; i++) {
+      x = xs[i] * u;
+      y = ys[i] * u + (motion ? Math.sin(t * 1.25 + i * 0.8) * 0.018 * u : 0) + pokeWave(age, i * 0.05, 0.62) * 0.2 * u;
+      putG(B[36 + i], x, y, 0, 0.36 * u, 0.36 * u, 0.36 * u, i === lit ? PAL.paper : cols[i]);
+    }
+    var k = Math.min(3, Math.floor(pos));
+    var f = pos - k;
+    var rx = lerp(xs[k], xs[k + 1], f) * u;
+    var ry = (lerp(ys[k], ys[k + 1], f) + 0.42 + Math.sin(f * Math.PI) * 0.22) * u;
+    ry += pokeWave(age, 0.12, 0.6) * 0.24 * u;
+    putG(B[41], rx, ry, 0.12 * u, 0.22 * u, 0.22 * u, 0.22 * u, PAL.vermilion, t * 2.6 + f * 1.2);
+    for (var j = 0; j < 6; j++) B[36 + j].instant = inst;
+  }
+
   function fProjects(t, st, motion, px, py) {
     setCaret(App.caret(), t, 0.34, 0.14, motion, px, py);
-    if (st.phase !== 'work') return;
-    var r = App.frame('project-' + st.project);
-    if (!r || r.w <= 0) return;
-    var tk = clamp(r.w * 0.012, 7, 15), L = tk * 4.6, m = tk * 1.7 + (motion ? Math.sin(t * 1.6) * 1.5 : 0);
-    var lv = L - tk / 2, B = blocks;
-    var x0 = r.x - m, y0 = r.y - m, x1 = r.x + r.w + m, y1 = r.y + r.h + m;
-    var d = tk * 1.8;
-    put(B[1], x0 + L / 2, y0, 0, L, tk, d, PAL.sun);
-    put(B[2], x0, y0 + tk / 2 + lv / 2, 0, tk, lv, d, PAL.sun);
-    put(B[3], x1 - L / 2, y0, 0, L, tk, d, PAL.sun);
-    put(B[4], x1, y0 + tk / 2 + lv / 2, 0, tk, lv, d, PAL.sun);
-    put(B[5], x0 + L / 2, y1, 0, L, tk, d, PAL.sun);
-    put(B[6], x0, y1 - tk / 2 - lv / 2, 0, tk, lv, d, PAL.sun);
-    put(B[7], x1 - L / 2, y1, 0, L, tk, d, PAL.sun);
-    put(B[8], x1, y1 - tk / 2 - lv / 2, 0, tk, lv, d, PAL.sun);
+    if (st.phase !== 'work') { setProject3d(false); return; }
+    setProject3d(true);
+    for (var i = 0; i < 3; i++) {
+      var s = App.stage('project-' + i);
+      if (!s || s.w <= 0) continue;
+      if (i === 0) sceneConveyor(s, t, st, motion, px, py);
+      else if (i === 1) sceneTower(s, t, st, motion, px, py);
+      else sceneSteps(s, t, st, motion, px, py);
+    }
   }
 
   /* ---------- 05 principles: the scope wall ---------- */
@@ -613,8 +720,10 @@
     var px = st.pointer.x, py = st.pointer.y;
     var i, b;
 
+    if (st.active !== 'projects') setProject3d(false);
+
     // everything not used by the current formation collapses into the caret
-    for (i = 1; i < DUST0; i++) { blocks[i].want = false; blocks[i].tp.copy(b0.tp); }
+    for (i = 1; i < DUST0; i++) { blocks[i].want = false; blocks[i].instant = false; blocks[i].tp.copy(b0.tp); }
 
     (FORMATIONS[st.active] || fHero)(t, st, motion, px, py);
 
@@ -627,9 +736,17 @@
         b.wait = motion ? Math.min(0.55, n * 0.016) : 0;
         n++;
         b.p.copy(b0.p); b.q.copy(b0.q); b.v.set(0, 0, 0);
+        if (b.instant) {
+          b.wait = 0;
+          b.p.copy(b.tp); b.h.copy(b.th); b.q.copy(b.tq); b.c.copy(b.tc);
+        }
       } else if (!b.want && b.used) { b.used = false; b.wait = 0; }
       if (b.wait > 0) { b.wait -= dt; b.tp.copy(b0.p); b.th.copy(ZERO); }
       else if (!b.want) b.th.copy(ZERO);
+      if (b.want && b.instant) {
+        b.wait = 0;
+        b.p.copy(b.tp); b.h.copy(b.th); b.q.copy(b.tq); b.c.copy(b.tc); b.v.set(0, 0, 0);
+      }
     }
 
     // the caret hops when its anchor changes
