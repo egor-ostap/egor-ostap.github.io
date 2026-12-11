@@ -148,6 +148,69 @@
   mesh.frustumCulled = false;
   scene.add(mesh);
 
+  // The basketball is the one rounded object: a low-poly sphere built from a
+  // PlaneGeometry grid, with black seam boxes, so it does not read as another
+  // red cube on the carousel.
+  var ballGroup = new T.Group();
+  var ballGeo = new T.PlaneGeometry(1, 1, 24, 16);
+  (function () {
+    var pos = ballGeo.attributes.position, nor = ballGeo.attributes.normal;
+    var segX = 24, segY = 16;
+    for (var i = 0; i < pos.count; i++) {
+      var u = (i % (segX + 1)) / segX;
+      var v = Math.floor(i / (segX + 1)) / segY;
+      var theta = u * Math.PI * 2, phi = v * Math.PI;
+      var x = Math.sin(phi) * Math.cos(theta);
+      var y = Math.cos(phi);
+      var z = Math.sin(phi) * Math.sin(theta);
+      pos.setXYZ(i, x, y, z);
+      nor.setXYZ(i, x, y, z);
+    }
+    pos.needsUpdate = true;
+    nor.needsUpdate = true;
+    ballGeo.computeBoundingSphere();
+  })();
+  var ballMat = new T.MeshPhysicalMaterial({
+    color: new T.Color('#FF4B1F'), roughness: 0.48, metalness: 0,
+    clearcoat: 0.5, clearcoatRoughness: 0.2, envMapIntensity: 0.4, side: T.DoubleSide
+  });
+  var ball = new T.Mesh(ballGeo, ballMat);
+  ball.castShadow = true;
+  ball.receiveShadow = true;
+  ballGroup.add(ball);
+  var seamMat = new T.MeshPhysicalMaterial({
+    color: new T.Color('#100E1F'), roughness: 0.45, metalness: 0,
+    clearcoat: 0.4, clearcoatRoughness: 0.2
+  });
+  var seamBox = new T.BoxGeometry(1, 1, 1);
+  function seamRing(plane) {
+    for (var k = 0; k < 8; k++) {
+      var a = (k / 8) * Math.PI * 2;
+      var m = new T.Mesh(seamBox, seamMat);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      if (plane === 'xy') {
+        m.position.set(Math.cos(a), Math.sin(a), 0);
+        m.rotation.z = a + Math.PI / 2;
+        m.scale.set(0.09, 0.024, 0.024);
+      } else if (plane === 'xz') {
+        m.position.set(Math.cos(a), 0, Math.sin(a));
+        m.rotation.y = a;
+        m.scale.set(0.024, 0.024, 0.09);
+      } else {
+        m.position.set(0, Math.cos(a), Math.sin(a));
+        m.rotation.x = a + Math.PI / 2;
+        m.scale.set(0.024, 0.09, 0.024);
+      }
+      ballGroup.add(m);
+    }
+  }
+  seamRing('xy');
+  seamRing('xz');
+  ballGroup.visible = false;
+  ballGroup.scale.setScalar(0.001);
+  scene.add(ballGroup);
+
   var eul = new T.Euler();
   var m4 = new T.Matrix4();
   var qA = new T.Quaternion(), qB = new T.Quaternion();
@@ -400,12 +463,7 @@
   /* ---------- 01b about: a carousel of favourite things ---------- */
   // [dx, dy, dz, w, h, d, color, yaw, pitch, roll] in units, y from the plinth top
   var ABOUT = [
-    [ // basketball
-      [0, 0.17, 0, 0.34, 0.34, 0.34, PAL.vermilion],
-      [0, 0.17, 0.18, 0.36, 0.028, 0.03, PAL.ink],
-      [0, 0.17, -0.18, 0.36, 0.028, 0.03, PAL.ink],
-      [0, 0.17, 0.21, 0.028, 0.36, 0.03, PAL.ink],
-      [0.18, 0.17, 0, 0.03, 0.36, 0.36, PAL.ink]
+    [ // basketball: a separate sphere mesh, positioned in fAbout
     ],
     [ // skateboard
       [0, 0.14, 0, 0.6, 0.07, 0.16, PAL.vermilion],
@@ -414,32 +472,50 @@
       [-0.18, 0.045, 0, 0.07, 0.09, 0.12, PAL.ink],
       [0.18, 0.045, 0, 0.07, 0.09, 0.12, PAL.ink]
     ],
-    [ // vinyl
-      [-0.06, 0.23, -0.02, 0.46, 0.46, 0.04, PAL.cobalt],
-      [0.1, 0.23, 0.045, 0.36, 0.36, 0.04, PAL.ink],
-      [0.1, 0.23, 0.08, 0.12, 0.12, 0.04, PAL.vermilion],
-      [0.1, 0.23, 0.115, 0.035, 0.035, 0.03, PAL.sun]
+    [ // music note
+      [0, 0.3, 0, 0.06, 0.5, 0.06, PAL.cobalt],
+      [-0.08, 0.08, 0, 0.2, 0.16, 0.1, PAL.cobalt],
+      [0.1, 0.5, 0, 0.2, 0.08, 0.08, PAL.cobalt, 0, 0, -0.5]
     ],
-    [ // mountain
-      [0, 0.09, 0, 0.5, 0.18, 0.4, PAL.emerald],
-      [0, 0.25, 0, 0.34, 0.16, 0.32, PAL.emerald],
-      [0, 0.39, 0, 0.2, 0.12, 0.24, PAL.emerald],
-      [0, 0.48, 0, 0.13, 0.06, 0.16, PAL.paper]
+    [ // sun
+      [0, 0.3, 0, 0.36, 0.36, 0.12, PAL.sun],
+      [-0.3, 0.3, 0, 0.08, 0.08, 0.08, PAL.sun, 0, 0, 0.785],
+      [0.3, 0.3, 0, 0.08, 0.08, 0.08, PAL.sun, 0, 0, 0.785],
+      [0, 0.6, 0, 0.08, 0.08, 0.08, PAL.sun, 0, 0, 0.785],
+      [0, 0.0, 0, 0.08, 0.08, 0.08, PAL.sun, 0, 0, 0.785],
+      [-0.22, 0.52, 0, 0.08, 0.08, 0.08, PAL.sun],
+      [0.22, 0.52, 0, 0.08, 0.08, 0.08, PAL.sun],
+      [-0.22, 0.08, 0, 0.08, 0.08, 0.08, PAL.sun],
+      [0.22, 0.08, 0, 0.08, 0.08, 0.08, PAL.sun]
     ],
     [ // clapperboard
-      [0, 0.16, 0, 0.38, 0.32, 0.05, PAL.ink],
-      [0, 0.15, 0.035, 0.3, 0.24, 0.03, PAL.paper],
-      [0, 0.34, 0, 0.42, 0.08, 0.07, PAL.ink],
-      [-0.14, 0.34, 0.05, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6],
-      [0, 0.34, 0.05, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6],
-      [0.14, 0.34, 0.05, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6]
+      [0, 0.14, 0, 0.42, 0.32, 0.04, PAL.ink],
+      [0, 0.13, 0.03, 0.3, 0.18, 0.02, PAL.paper],
+      [-0.08, 0.17, 0.045, 0.1, 0.02, 0.01, PAL.ink],
+      [0.04, 0.17, 0.045, 0.16, 0.02, 0.01, PAL.ink],
+      [-0.06, 0.11, 0.045, 0.14, 0.02, 0.01, PAL.ink],
+      [0.04, 0.07, 0.045, 0.18, 0.02, 0.01, PAL.ink],
+      [0, 0.33, 0, 0.46, 0.08, 0.06, PAL.ink],
+      [0, 0.4, 0, 0.46, 0.06, 0.06, PAL.ink, 0, 0, 0.06],
+      [-0.18, 0.33, 0.035, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6],
+      [-0.06, 0.33, 0.035, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6],
+      [0.06, 0.33, 0.035, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6],
+      [0.18, 0.33, 0.035, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6],
+      [-0.18, 0.4, 0.035, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6],
+      [-0.06, 0.4, 0.035, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6],
+      [0.06, 0.4, 0.035, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6],
+      [0.18, 0.4, 0.035, 0.07, 0.07, 0.02, PAL.paper, 0, 0, 0.6],
+      [0, 0.3, 0.02, 0.06, 0.06, 0.06, PAL.sun],
+      [-0.28, 0.02, 0, 0.06, 0.16, 0.04, PAL.paper]
     ],
     [ // rocket
       [0, 0.2, 0, 0.16, 0.4, 0.16, PAL.paper],
       [0, 0.45, 0, 0.16, 0.12, 0.16, PAL.cobalt],
-      [-0.13, 0.12, 0, 0.06, 0.18, 0.1, PAL.cobalt],
-      [0.13, 0.12, 0, 0.06, 0.18, 0.1, PAL.cobalt],
-      [0, 0.3, 0.09, 0.08, 0.08, 0.03, PAL.cobalt]
+      [-0.14, 0.1, 0, 0.07, 0.2, 0.12, PAL.cobalt],
+      [0.14, 0.1, 0, 0.07, 0.2, 0.12, PAL.cobalt],
+      [0, 0.3, 0.09, 0.08, 0.08, 0.03, PAL.cobalt],
+      [0, -0.04, 0, 0.12, 0.1, 0.12, PAL.sun],
+      [0, -0.07, 0, 0.06, 0.06, 0.06, PAL.vermilion]
     ]
   ];
   var ABOUT_A = [Math.PI / 3, Math.PI * 2 / 3, Math.PI, -Math.PI / 3, -Math.PI / 2, 0];
@@ -475,8 +551,21 @@
       cz = Math.sin(a) * 0.52 * u;
       cy = 0.12 * u + (motion ? 0.012 * u * (1 + Math.sin(t * 1.5 + i)) : 0);
       oyaw = motion ? Math.sin(t * 0.9 + i) * 0.06 : 0;
-      for (j = 0; j < ABOUT[i].length; j++) aboutPart(blocks[n++], cx, cy, cz, oyaw, ABOUT[i][j], u);
+      if (i === 5) oyaw += 0.55; // turn the rocket so its fins face the viewer
+      var oy = cy + (i === 5 ? 0.1 * u : 0);
+      for (j = 0; j < ABOUT[i].length; j++) aboutPart(blocks[n++], cx, oy, cz, oyaw, ABOUT[i][j], u);
     }
+
+    var a0 = ABOUT_A[0];
+    var cx0 = Math.cos(a0) * 0.8 * u;
+    var cz0 = Math.sin(a0) * 0.52 * u;
+    var cy0 = 0.12 * u + (motion ? 0.012 * u * (1 + Math.sin(t * 1.5)) : 0);
+    v3.set(cx0, cy0 + 0.17 * u, cz0).applyQuaternion(gQ);
+    ballGroup.position.set(gOx + v3.x - VW / 2, VH / 2 - (gOy - v3.y), v3.z);
+    ballGroup.scale.setScalar(0.17 * u);
+    ballGroup.quaternion.copy(gQ);
+    if (motion) ballGroup.quaternion.multiply(qB.setFromAxisAngle(AXIS_Y, t * 0.5));
+    ballGroup.visible = true;
   }
 
   /* ---------- 03 projects: three live scenes inside the project frames ---------- */
@@ -518,52 +607,52 @@
     return u;
   }
 
-  function sceneConveyor(r, t, st, motion, px, py) {
+  function sceneDocuments(r, t, st, motion, px, py) {
     var u = projectGroup(r, t, st, motion, px, py, 0);
     var B = blocks;
     var inst = !(r.y + r.h > -80 && r.y < VH + 80);
     var age = projectPokeAge(0, t, motion, r.x + r.w / 2, r.y + r.h / 2, PAL.vermilion);
-    var cols = [PAL.paper, PAL.paper, PAL.paper, PAL.vermilion, PAL.sun, PAL.paper, PAL.paper];
-    var baseX = -1.12 * u, stepX = 0.37 * u, rowY = 0.02 * u;
-    var i, x, y, hop, sz, yaw;
-    for (i = 0; i < 7; i++) {
-      x = baseX + i * stepX;
-      sz = i === 4 ? 0.24 * u : 0.34 * u;
-      hop = pokeWave(age, i * 0.035, 0.62) * 0.18 * u;
-      y = rowY + hop + (motion ? Math.sin(t * 1.1 + i * 0.55) * 0.018 * u : 0);
-      yaw = i === 3 ? 0.4 + (motion ? Math.sin(t * 0.75) * 0.55 : 0.25) + pokeWave(age, 0, 0.78) * 1.25 : 0.32;
-      putG(B[10 + i], x, y, 0, sz, sz, sz * (i === 4 ? 0.9 : 1), cols[i], yaw);
+    var jolt = pokeWave(age, 0, 0.65) * 0.12 * u;
+    var press = motion ? (Math.sin(t * 0.9 - 0.5) + 1) / 2 : 0.35;
+    var check = 0.85 + 0.15 * (motion ? Math.sin(t * 2.1) : 0.5);
+    var i, x;
+    for (i = 0; i < 4; i++) {
+      x = -0.9 * u + i * 0.6 * u;
+      putG(B[10 + i], x, jolt * 0.45 + (motion ? Math.sin(t * 0.8 + i) * 0.01 * u : 0), 0, 0.5 * u, 0.05 * u, 0.34 * u, PAL.paper);
     }
-    var redX = baseX + 3 * stepX;
-    var redHop = pokeWave(age, 0, 0.78) * 0.18 * u;
-    var redYaw = 0.4 + (motion ? Math.sin(t * 0.75) * 0.55 : 0.25) + pokeWave(age, 0, 0.78) * 1.25;
-    putG(B[17], redX + 0.07 * u, rowY + 0.19 * u + redHop, 0.02 * u, 0.2 * u, 0.2 * u, 0.2 * u, PAL.vermilion, redYaw + 0.7);
-    var travel = motion ? ((t * 0.16) % 2 + 2) % 2 : 0.42;
-    var ph = travel < 1 ? travel : 2 - travel;
-    var rx = -1.18 * u + ph * 2.56 * u;
-    var ry = rowY + 0.4 * u + Math.sin(ph * Math.PI) * 0.34 * u + pokeWave(age, 0.05, 0.6) * 0.2 * u;
-    putG(B[18], rx, ry, 0.1 * u, 0.22 * u, 0.22 * u, 0.22 * u, PAL.sun, t * 1.8 + ph * Math.PI);
-    for (var j = 0; j < 9; j++) B[10 + j].instant = inst;
+    var stampY = 0.4 * u - press * 0.28 * u + jolt * 0.1;
+    putG(B[14], 0.3 * u, stampY, 0.04 * u, 0.26 * u, 0.22 * u, 0.26 * u, PAL.vermilion);
+    putG(B[15], 0.3 * u, stampY + 0.17 * u, 0.04 * u, 0.1 * u, 0.12 * u, 0.1 * u, PAL.paper);
+    putG(B[16], 0.56 * u, 0.2 * u + jolt * 0.1, 0.12 * u, 0.08 * u, 0.24 * u * check, 0.06 * u, PAL.emerald, 0, 0, -0.65);
+    putG(B[17], 0.68 * u, 0.3 * u + jolt * 0.1, 0.12 * u, 0.08 * u, 0.34 * u * check, 0.06 * u, PAL.emerald, 0, 0, 0.65);
+    for (i = 0; i < 4; i++) {
+      putG(B[18 + i], 1.08 * u + (i % 2) * 0.04 * u, -0.18 * u + i * 0.055 * u, 0, 0.42 * u, 0.05 * u, 0.3 * u, PAL.paper, 0, 0, (i - 1.5) * 0.03);
+    }
+    for (var j = 0; j < 12; j++) B[10 + j].instant = inst;
   }
 
-  function sceneTower(r, t, st, motion, px, py) {
+  function sceneShield(r, t, st, motion, px, py) {
     var u = projectGroup(r, t, st, motion, px, py, 1);
     var B = blocks;
     var inst = !(r.y + r.h > -80 && r.y < VH + 80);
-    var age = projectPokeAge(1, t, motion, r.x + r.w / 2, r.y + r.h / 2 - 0.18 * u, PAL.emerald);
-    var bob = motion ? Math.sin(t * 1.7) * 0.012 * u : 0;
-    var topHop = pokeWave(age, 0, 0.8) * 0.3 * u;
-    var topYaw = pokeWave(age, 0, 0.8) * 1.3;
-    var jolt = pokeWave(age, 0.05, 0.7) * 0.06 * u;
-    putG(B[24], 0, -0.46 * u + jolt, 0, 1.0 * u, 0.3 * u, 0.55 * u, PAL.pink);
-    putG(B[25], -0.23 * u, -0.28 * u + jolt, 0, 0.38 * u, 0.3 * u, 0.44 * u, PAL.paper);
-    putG(B[26], 0.2 * u, -0.28 * u + jolt, 0.01 * u, 0.4 * u, 0.3 * u, 0.44 * u, PAL.pink);
-    putG(B[27], 0.01 * u, -0.09 * u + jolt, 0, 0.36 * u, 0.28 * u, 0.4 * u, PAL.paper);
-    putG(B[28], -0.03 * u, 0.08 * u + jolt, 0, 0.32 * u, 0.26 * u, 0.36 * u, PAL.pink);
-    putG(B[29], 0.03 * u, 0.26 * u + bob + topHop + jolt, 0, 0.26 * u, 0.24 * u, 0.3 * u, PAL.emerald, topYaw);
-    var a = (motion ? t * 0.8 : 0.6) + 0.4;
-    putG(B[30], Math.cos(a) * 0.68 * u, 0.08 * u + (motion ? Math.sin(t * 1.3) * 0.03 * u : 0), Math.sin(a) * 0.3 * u, 0.13 * u, 0.13 * u, 0.13 * u, PAL.paper, a * 1.6);
-    for (var j = 0; j < 7; j++) B[24 + j].instant = inst;
+    var age = projectPokeAge(1, t, motion, r.x + r.w / 2, r.y + r.h / 2, PAL.emerald);
+    var jolt = pokeWave(age, 0, 0.7);
+    var br = motion ? 1 + Math.sin(t * 1.5) * 0.012 : 1;
+    var s = 0.34 * u * br;
+    var z = jolt * 0.12 * u;
+    var y = jolt * 0.03 * u;
+    var cols = [PAL.pink, PAL.paper, PAL.pink, PAL.paper, PAL.pink, PAL.paper, PAL.pink, PAL.paper, PAL.pink];
+    var rows = [[0.3, [-0.36, 0, 0.36]], [0.08, [-0.36, 0, 0.36]], [-0.14, [-0.18, 0.18]], [-0.34, [0]]];
+    var k = 0, i, j;
+    for (i = 0; i < rows.length; i++) {
+      for (j = 0; j < rows[i][1].length; j++) {
+        putG(B[24 + k], rows[i][1][j] * u, rows[i][0] * u + y, z, s, s, 0.18 * u, cols[k]);
+        k++;
+      }
+    }
+    putG(B[33], -0.1 * u, -0.02 * u + y, 0.14 * u + z, 0.1 * u, 0.26 * u * br, 0.06 * u, PAL.emerald, 0, 0, -0.65);
+    putG(B[34], 0.08 * u, 0.08 * u + y, 0.14 * u + z, 0.1 * u, 0.36 * u * br, 0.06 * u, PAL.emerald, 0, 0, 0.65);
+    for (var q = 0; q < 11; q++) B[24 + q].instant = inst;
   }
 
   function sceneSteps(r, t, st, motion, px, py) {
@@ -599,8 +688,8 @@
     for (var i = 0; i < 3; i++) {
       var s = App.stage('project-' + i);
       if (!s || s.w <= 0) continue;
-      if (i === 0) sceneConveyor(s, t, st, motion, px, py);
-      else if (i === 1) sceneTower(s, t, st, motion, px, py);
+      if (i === 0) sceneDocuments(s, t, st, motion, px, py);
+      else if (i === 1) sceneShield(s, t, st, motion, px, py);
       else sceneSteps(s, t, st, motion, px, py);
     }
   }
@@ -720,6 +809,7 @@
     var px = st.pointer.x, py = st.pointer.y;
     var i, b;
 
+    ballGroup.visible = false;
     if (st.active !== 'projects') setProject3d(false);
 
     // everything not used by the current formation collapses into the caret

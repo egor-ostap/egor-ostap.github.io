@@ -549,16 +549,7 @@ a { color: inherit; }
 .plate:nth-child(even) .plate__media { order: 2; }
 .plate__frame {
   position: relative; aspect-ratio: 3 / 2; overflow: hidden;
-  border-radius: 6px; background: #1c1930;
-}
-.plate[data-plate="0"] .plate__frame {
-  background: radial-gradient(135% 105% at 50% 12%, #18c77e 0%, #00a35c 58%, #00864b 100%);
-}
-.plate[data-plate="1"] .plate__frame {
-  background: radial-gradient(135% 105% at 50% 12%, #4960ff 0%, #2a41ff 52%, #1b2ccf 100%);
-}
-.plate[data-plate="2"] .plate__frame {
-  background: radial-gradient(135% 105% at 50% 12%, #ffd83a 0%, #ffc700 55%, #efa900 100%);
+  border-radius: 6px; background: transparent;
 }
 .plate__img {
   width: 100%; height: 100%; object-fit: cover;
