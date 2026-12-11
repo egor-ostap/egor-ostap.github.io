@@ -182,31 +182,38 @@
     color: new T.Color('#100E1F'), roughness: 0.45, metalness: 0,
     clearcoat: 0.4, clearcoatRoughness: 0.2
   });
-  var seamBox = new T.BoxGeometry(1, 1, 1);
+  // All seams live in one instanced draw call instead of 24 separate meshes.
+  var seamMesh = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), seamMat, 24);
+  seamMesh.castShadow = true;
+  seamMesh.receiveShadow = true;
+  seamMesh.frustumCulled = false;
+  var seamM = new T.Matrix4(), seamQ = new T.Quaternion(), seamE = new T.Euler();
+  var seamP = new T.Vector3(), seamS = new T.Vector3();
+  var seamI = 0;
+  function seamPart(x, y, z, rx, ry, rz, sx, sy, sz) {
+    seamE.set(rx, ry, rz);
+    seamQ.setFromEuler(seamE);
+    seamP.set(x, y, z);
+    seamS.set(sx, sy, sz);
+    seamM.compose(seamP, seamQ, seamS);
+    seamMesh.setMatrixAt(seamI++, seamM);
+  }
   function seamRing(plane) {
     for (var k = 0; k < 12; k++) {
       var a = (k / 12) * Math.PI * 2;
-      var m = new T.Mesh(seamBox, seamMat);
-      m.castShadow = true;
-      m.receiveShadow = true;
       if (plane === 'xy') {
-        m.position.set(Math.cos(a) * 1.01, Math.sin(a) * 1.01, 0);
-        m.rotation.z = a + Math.PI / 2;
-        m.scale.set(0.5, 0.05, 0.05);
+        seamPart(Math.cos(a) * 1.01, Math.sin(a) * 1.01, 0, 0, 0, a + Math.PI / 2, 0.5, 0.05, 0.05);
       } else if (plane === 'xz') {
-        m.position.set(Math.cos(a) * 1.01, 0, Math.sin(a) * 1.01);
-        m.rotation.y = a;
-        m.scale.set(0.05, 0.05, 0.5);
+        seamPart(Math.cos(a) * 1.01, 0, Math.sin(a) * 1.01, 0, a, 0, 0.05, 0.05, 0.5);
       } else {
-        m.position.set(0, Math.cos(a) * 1.01, Math.sin(a) * 1.01);
-        m.rotation.x = a + Math.PI / 2;
-        m.scale.set(0.05, 0.5, 0.05);
+        seamPart(0, Math.cos(a) * 1.01, Math.sin(a) * 1.01, a + Math.PI / 2, 0, 0, 0.05, 0.5, 0.05);
       }
-      ballGroup.add(m);
     }
   }
   seamRing('xy');
   seamRing('yz');
+  seamMesh.instanceMatrix.needsUpdate = true;
+  ballGroup.add(seamMesh);
   ballGroup.visible = false;
   ballGroup.scale.setScalar(0.001);
   scene.add(ballGroup);
@@ -632,7 +639,7 @@
     putG(B[20], 0, 0.62 * u + gy + jolt, 0, 0.8 * u, 0.12 * u, 0.6 * u, PAL.paper);
     putG(B[21], 0, 0.74 * u + gy + jolt, 0, 0.3 * u, 0.12 * u, 0.5 * u, PAL.paper);
     putG(B[22], 0, -0.36 * u + gy + jolt, 0.12 * u, 0.3 * u, 0.4 * u, 0.06 * u, PAL.ink);
-    putG(B[23], 0, 0.95 * u + gy + jolt, 0, 0.05 * u, 0.32 * u, 0.05 * u, PAL.ink);
+    putG(B[23], 0, 0.95 * u + gy + jolt, 0, 0.05 * u, 0.32 * u, 0.05 * u, PAL.paper);
     putG(B[24], 0.16 * u, 1.0 * u + gy + jolt, 0, 0.28 * u, 0.16 * u, 0.04 * u, PAL.sun, flagYaw);
     for (j = 0; j < 15; j++) B[10 + j].instant = inst;
   }
@@ -648,12 +655,12 @@
     var rows = [[0.34, 1.2], [0.08, 1.0], [-0.18, 0.7], [-0.44, 0.4]];
     var i, j;
     for (i = 0; i < 4; i++) {
-      putG(B[24 + i], 0, rows[i][0] * u + y, z, rows[i][1] * u * br, 0.26 * u * br, 0.2 * u, PAL.pink);
+      putG(B[30 + i], 0, rows[i][0] * u + y, z, rows[i][1] * u * br, 0.26 * u * br, 0.2 * u, PAL.pink);
     }
     var cp = motion ? 1 + Math.sin(t * 2.1) * 0.03 : 1;
-    putG(B[28], 0, -0.05 * u + y, 0.12 * u + z, 0.12 * u, 0.52 * u * cp, 0.06 * u, PAL.emerald);
-    putG(B[29], 0, -0.05 * u + y, 0.13 * u + z, 0.4 * u, 0.12 * u * cp, 0.06 * u, PAL.emerald);
-    for (j = 0; j < 6; j++) B[24 + j].instant = inst;
+    putG(B[34], 0, -0.05 * u + y, 0.12 * u + z, 0.12 * u, 0.52 * u * cp, 0.06 * u, PAL.emerald);
+    putG(B[35], 0, -0.05 * u + y, 0.13 * u + z, 0.4 * u, 0.12 * u * cp, 0.06 * u, PAL.emerald);
+    for (j = 0; j < 6; j++) B[30 + j].instant = inst;
   }
 
   function sceneSteps(r, t, st, motion, px, py) {
