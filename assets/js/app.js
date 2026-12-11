@@ -2,8 +2,8 @@
    Егор Остап — interface behaviour
    Classic script: the site has to run from file:// with no build step.
    Owns sections, paint-in transitions, the capability list, project
-   plates, the scope wall, the stack cards and the language-aware dynamic
-   copy. scene.js owns the 3D.
+   plates, the scope wall and the language-aware dynamic copy. scene.js owns
+   the 3D.
    ========================================================================== */
 (function () {
   'use strict';
@@ -43,7 +43,6 @@
     capability: 0,
     project: 0,
     projectPoke: [0, 0, 0],
-    stack: 0,
     wall: { p: 0, extras: 5, popSerial: 0, popIndex: -1 },
     caretKey: '',
     caretJump: false,
@@ -60,73 +59,79 @@
     {
       ru: {
         text: 'Встраиваю LLM в продукты: агенты, RAG, structured outputs, streaming.',
-        tags: 'OpenAI · Anthropic · prompt engineering · function calling · embeddings',
-        eg: 'Lexica — AI-агенты и автоматизация внутренних процессов.'
+        tags: [
+          'Large Language Models (LLMs)', 'Generative AI', 'LLM API Integration',
+          'RAG', 'AI Agents', 'Tool Calling / Function Calling', 'Embeddings',
+          'Semantic Search', 'Prompt Engineering', 'Multimodal AI',
+          'Image Generation', 'Video Generation', 'OpenAI', 'Anthropic'
+        ]
       },
       en: {
         text: 'I put LLMs inside products: agents, RAG, structured outputs, streaming.',
-        tags: 'OpenAI · Anthropic · prompt engineering · function calling · embeddings',
-        eg: 'Lexica — AI agents and automation of internal processes.'
+        tags: [
+          'Large Language Models (LLMs)', 'Generative AI', 'LLM API Integration',
+          'RAG', 'AI Agents', 'Tool Calling / Function Calling', 'Embeddings',
+          'Semantic Search', 'Prompt Engineering', 'Multimodal AI',
+          'Image Generation', 'Video Generation', 'OpenAI', 'Anthropic'
+        ]
       }
     },
     {
       ru: {
         text: 'Сервисы, которые выдерживают реальную нагрузку и остаются понятными.',
-        tags: 'Python · FastAPI · Flask · Node.js · PostgreSQL · Redis · REST · WebSocket',
-        eg: 'Национальная база генетической информации — API для классификации и валидации данных.'
+        tags: [
+          'Python', 'FastAPI', 'Flask', 'Node.js', 'REST API', 'API Design',
+          'PostgreSQL', 'SQL', 'SQLAlchemy', 'Redis', 'Pydantic', 'WebSocket',
+          'Docker', 'Linux', 'Git', 'Microservices', 'System Design'
+        ]
       },
       en: {
         text: 'Services that hold up under real load and stay understandable.',
-        tags: 'Python · FastAPI · Flask · Node.js · PostgreSQL · Redis · REST · WebSocket',
-        eg: 'National genetic information database — APIs for data classification and validation.'
+        tags: [
+          'Python', 'FastAPI', 'Flask', 'Node.js', 'REST API', 'API Design',
+          'PostgreSQL', 'SQL', 'SQLAlchemy', 'Redis', 'Pydantic', 'WebSocket',
+          'Docker', 'Linux', 'Git', 'Microservices', 'System Design'
+        ]
       }
     },
     {
       ru: {
         text: 'Боты, которыми пользуются каждый день: от HR-процессов до клиентской поддержки.',
-        tags: 'aiogram · Telethon · Telegram Bot API · Web Apps · Rasa NLU',
-        eg: 'АльфаСтрахование-Жизнь — чат-бот поддержки; NDA — боты для обращений граждан.'
+        tags: ['aiogram', 'Telethon', 'Telegram Bot API', 'Web Apps', 'Rasa NLU']
       },
       en: {
         text: 'Bots people use every day: from HR processes to customer support.',
-        tags: 'aiogram · Telethon · Telegram Bot API · Web Apps · Rasa NLU',
-        eg: 'AlfaStrakhovanie-Life — a support chatbot; an NDA project — bots for citizen appeals.'
+        tags: ['aiogram', 'Telethon', 'Telegram Bot API', 'Web Apps', 'Rasa NLU']
       }
     },
     {
       ru: {
         text: 'Убираю ручную рутину: отчёты, парсинг, согласования, внутренние процессы.',
-        tags: 'n8n · APScheduler · Jira · Google Sheets · ClickUp · parsing',
-        eg: 'Lexica — HR Assistant Bot, Offer Generator Bot, Jira Task Bot, Scraper Bot.'
+        tags: ['n8n', 'APScheduler', 'Jira', 'Google Sheets', 'ClickUp', 'parsing']
       },
       en: {
         text: 'I remove manual routine: reports, parsing, approvals, internal processes.',
-        tags: 'n8n · APScheduler · Jira · Google Sheets · ClickUp · parsing',
-        eg: 'Lexica — HR Assistant Bot, Offer Generator Bot, Jira Task Bot, Scraper Bot.'
+        tags: ['n8n', 'APScheduler', 'Jira', 'Google Sheets', 'ClickUp', 'parsing']
       }
     },
     {
       ru: {
         text: 'Связываю системы, которые не были знакомы друг с другом.',
-        tags: 'REST · SOAP · RabbitMQ · Kafka · Redis Pub/Sub · Supabase · event-driven',
-        eg: 'Jira, Google Sheets, ClickUp, Supabase — в одном рабочем контуре.'
+        tags: ['SOAP', 'RabbitMQ', 'Apache Kafka', 'Redis Pub/Sub', 'Supabase', 'event-driven']
       },
       en: {
         text: 'I connect systems that did not know each other.',
-        tags: 'REST · SOAP · RabbitMQ · Kafka · Redis Pub/Sub · Supabase · event-driven',
-        eg: 'Jira, Google Sheets, ClickUp, Supabase — in one working loop.'
+        tags: ['SOAP', 'RabbitMQ', 'Apache Kafka', 'Redis Pub/Sub', 'Supabase', 'event-driven']
       }
     },
     {
       ru: {
         text: 'Собираю данные в понятные ответы, а не в очередную таблицу.',
-        tags: 'SQL · PostgreSQL · MS SQL · MySQL · MongoDB · pandas · NumPy · Superset · Metabase',
-        eg: 'NDA — дашборды для мониторинга ключевых показателей региона.'
+        tags: ['MS SQL', 'MySQL', 'MongoDB', 'pandas', 'NumPy', 'Superset', 'Metabase']
       },
       en: {
         text: 'I turn data into clear answers, not another spreadsheet.',
-        tags: 'SQL · PostgreSQL · MS SQL · MySQL · MongoDB · pandas · NumPy · Superset · Metabase',
-        eg: 'An NDA project — dashboards for monitoring key regional indicators.'
+        tags: ['MS SQL', 'MySQL', 'MongoDB', 'pandas', 'NumPy', 'Superset', 'Metabase']
       }
     }
   ];
@@ -183,7 +188,6 @@
     build: $('#cap-list'),
     projects: $('#plates'),
     why: $('[data-stage="wall"]'),
-    stack: $('#stack-grid'),
   };
   var secs = $$('.sec').map(function (node, i) {
     var id = node.getAttribute('data-sec');
@@ -410,8 +414,9 @@
     });
     var d = CAPABILITIES[i][state.lang] || CAPABILITIES[i].ru;
     $('#cap-text').textContent = d.text;
-    $('#cap-tags').textContent = d.tags;
-    $('#cap-example').textContent = d.eg;
+    var tags = $('#cap-tags');
+    tags.innerHTML = '';
+    d.tags.forEach(function (name) { tags.appendChild(el('span', null, name)); });
     if (state.motion) {
       capDetail.classList.remove('swap');
       void capDetail.offsetWidth;
@@ -528,27 +533,6 @@
     if (deleteExtra()) e.preventDefault();
   });
 
-  /* ---------- 06 stack ---------- */
-  var stackCards = $$('#stack-grid .tier');
-  var stackSlots = $$('#stack-grid [data-stack]');
-  var stackHover = false, stackLock = 0;
-  function setStack(i) {
-    state.stack = i;
-    stackCards.forEach(function (s, j) { s.classList.toggle('is-on', j === i); });
-  }
-  stackCards.forEach(function (s, i) {
-    s.addEventListener('mouseenter', function () { stackHover = true; stackLock = state.time + 1.5; setStack(i); });
-    s.addEventListener('mouseleave', function () { stackHover = false; });
-    s.addEventListener('focusin', function () { stackLock = state.time + 1.5; setStack(i); });
-  });
-  setStack(0);
-  function updateStacks() {
-    if (stackHover || state.time < stackLock || state.vw > 960) return;
-    if (state.active !== 'stack') return;
-    var i = nearestToMid(stackCards, state.vh * 0.5);
-    if (i >= 0 && i !== state.stack) setStack(i);
-  }
-
   /* ---------- footer toggles ---------- */
   var motionBtn = $('#motion-toggle'), webglBtn = $('#webgl-toggle');
   function applyMotion() {
@@ -599,7 +583,7 @@
     };
   }
   var slots = {};
-  ['hero', 'about', 'build', 'projects', 'why', 'stack', 'start', 'footer'].forEach(function (id) { slots[id] = $('#slot-' + id); });
+  ['hero', 'about', 'build', 'projects', 'why', 'footer'].forEach(function (id) { slots[id] = $('#slot-' + id); });
   var capSlots = capRows.map(function (r) { return $('.caret-slot', r); });
 
   function caret() {
@@ -612,14 +596,12 @@
       case 'about': return slotBox(slots.about);
       case 'projects': return slotBox(plateSlots[state.project]);
       case 'why': return null;
-      case 'stack': return slotBox(slots.stack);
-      case 'start': return slotBox(slots.start);
     }
     return slotBox(slots.hero);
   }
   function caretKey() {
     var a = state.active;
-    var sub = a === 'build' ? state.capability : a === 'projects' ? state.project : a === 'stack' ? state.stack : '';
+    var sub = a === 'build' ? state.capability : a === 'projects' ? state.project : '';
     return a + '|' + state.phase + '|' + sub;
   }
 
@@ -705,7 +687,6 @@
     updateCapabilities();
     updateProjects();
     updateWall();
-    updateStacks();
     updatePaint(dt);
 
     var key = caretKey();
@@ -720,7 +701,6 @@
     caret: caret,
     stage: function (name) { return rectOf(stageEls[name]); },
     frame: function (name) { return rectOf($('[data-frame="' + name + '"]')); },
-    stack: function (i) { return rectOf(stackSlots[i]); },
     measure: measure,
     setWebGL: function (ok) {
       state.webglOK = !!ok;

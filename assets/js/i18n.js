@@ -12,15 +12,15 @@
   var META = {
     ru: {
       title: 'Егор Остап — Python / AI Software Engineer',
-      description: 'Егор Остап — Python / AI Software Engineer. С 2020 года: бэкенд, Telegram-боты, AI-сервисы и автоматизация. О себе, проекты, навыки и контакты.',
+      description: 'Егор Остап — Python / AI Software Engineer. С 2020 года: бэкенд, Telegram-боты, AI-сервисы и автоматизация. О себе, чем занимаюсь, проекты, принципы и контакты.',
       ogTitle: 'Егор Остап — Python / AI Software Engineer',
-      ogDescription: 'Бэкенд, Telegram-боты, AI-сервисы и автоматизация. О себе, проекты, навыки и контакты.'
+      ogDescription: 'Бэкенд, Telegram-боты, AI-сервисы и автоматизация. Проекты, принципы и контакты.'
     },
     en: {
       title: 'Egor Ostap — Python / AI Software Engineer',
-      description: 'Egor Ostap — Python / AI Software Engineer. Since 2020: backends, Telegram bots, AI services and automation. About, projects, skills and contacts.',
+      description: 'Egor Ostap — Python / AI Software Engineer. Since 2020: backends, Telegram bots, AI services and automation. About, what I do, projects, principles and contacts.',
       ogTitle: 'Egor Ostap — Python / AI Software Engineer',
-      ogDescription: 'Backends, Telegram bots, AI services and automation. About, projects, skills and contacts.'
+      ogDescription: 'Backends, Telegram bots, AI services and automation. Projects, principles and contacts.'
     }
   };
 

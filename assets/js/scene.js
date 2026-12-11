@@ -771,16 +771,10 @@
     }
   }
 
-  /* ---------- 06 stack: the cursor holds the section; the cards carry the detail ---------- */
-  function fStack(t, st, motion, px, py) {
-    setCaret(App.caret(), t, 0.34, 0.14, motion, px, py);
-  }
-
-  /* ---------- 07 start + footer ---------- */
-  function fStart(t, st, motion, px, py) { setCaret(App.caret(), t, 0.3, 0.12, motion, px, py); }
+  /* ---------- 07 footer ---------- */
   function fFooter(t, st, motion, px, py) { setCaret(App.caret(), t, 0.42, 0.2, motion, px, py); }
 
-  var FORMATIONS = { hero: fHero, about: fAbout, build: fBuild, projects: fProjects, why: fWhy, stack: fStack, start: fStart, footer: fFooter };
+  var FORMATIONS = { hero: fHero, about: fAbout, build: fBuild, projects: fProjects, why: fWhy, footer: fFooter };
 
   /* ---------- poke the blocks ---------- */
   function jiggle() {
@@ -823,7 +817,13 @@
 
     ballGroup.visible = false;
     ballOn = false;
-    if (st.active !== 'projects') setProject3d(false);
+    // Keep the 3D project scenes in place until the section is fully off-screen:
+    // otherwise the poster images (the AI one is a big yellow field) pop up
+    // behind the outgoing blocks while "Principles" paints in.
+    if (st.active !== 'projects' && projectsEl) {
+      var pr = projectsEl.getBoundingClientRect();
+      if (pr.bottom <= 0 || pr.top >= VH) setProject3d(false);
+    }
 
     // everything not used by the current formation collapses into the caret
     for (i = 1; i < DUST0; i++) { blocks[i].want = false; blocks[i].instant = false; blocks[i].tp.copy(b0.tp); }
