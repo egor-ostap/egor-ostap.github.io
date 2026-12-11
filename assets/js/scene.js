@@ -206,7 +206,6 @@
     }
   }
   seamRing('xy');
-  seamRing('xz');
   seamRing('yz');
   ballGroup.visible = false;
   ballGroup.scale.setScalar(0.001);
@@ -550,7 +549,7 @@
       a = ABOUT_A[i];
       cx = Math.cos(a) * 0.8 * u;
       cz = Math.sin(a) * 0.52 * u;
-      if (i === 4) cx -= 0.16 * u; // give the clapperboard room on the left
+      if (i === 4) cx -= 0.34 * u; // give the clapperboard room on the left
       cy = 0.12 * u + (motion ? 0.012 * u * (1 + Math.sin(t * 1.5 + i)) : 0);
       oyaw = motion ? Math.sin(t * 0.9 + i) * 0.06 : 0;
       if (i === 5) oyaw += 0.55; // turn the rocket so its fins face the viewer
