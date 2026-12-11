@@ -393,7 +393,7 @@ a { color: inherit; }
 .prompt__send:hover { background: var(--sun); color: var(--ink); }
 .prompt__fine { display: block; opacity: .7; font-size: .86em; }
 
-.hero__cta { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(20px, 3vh, 32px); }
 .hero__strip {
   display: flex; flex-wrap: wrap; gap: 6px 28px;
   padding-top: 16px;
@@ -801,6 +801,7 @@ html.motion-off .qa__a-text .w { opacity: 1 !important; }
 @media (max-width: 960px) {
   .hero__wrap { grid-template-columns: minmax(0, 1fr); }
   .hero__portrait { justify-self: start; width: min(100%, 380px); }
+  .hero .hero__portrait { margin-top: clamp(12px, 2vh, 20px); }
   .start__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   /* Narrow screens: the side panel is pinned at the top of a flex column, so its
      containing block is the whole column and the list scrolls underneath it. */
