@@ -378,7 +378,8 @@
     put(B[6], x0, y1 - tk - lv / 2, 0, tk, lv, d, PAL.cobalt);
     put(B[7], x1 - L / 2, y1, 0, L, tk, d, PAL.cobalt);
     put(B[8], x1, y1 - tk - lv / 2, 0, tk, lv, d, PAL.cobalt);
-    put(B[9], r.x + r.w / 2, y0 - tk * 1.2, 0, tk * 2.4, tk * 2.4, tk * 2.4, PAL.emerald, 0, 0, 0.785);
+    var dotY = VW <= 960 ? y0 + tk * 1.35 : y0 - tk * 1.2;
+    put(B[9], r.x + r.w / 2, dotY, 0, tk * 2.4, tk * 2.4, tk * 2.4, PAL.emerald, 0, 0, 0.785);
   }
 
   /* ---------- 00 hero ---------- */
@@ -561,10 +562,11 @@
     var cx0 = Math.cos(a0) * 0.8 * u;
     var cz0 = Math.sin(a0) * 0.52 * u;
     var cy0 = 0.12 * u + (motion ? 0.012 * u * (1 + Math.sin(t * 1.5)) : 0);
-    v3.set(cx0, cy0 + 0.17 * u, cz0).applyQuaternion(gQ);
-    ballGroup.position.set(gOx + v3.x - VW / 2, VH / 2 - (gOy - v3.y), v3.z);
+    var base = blocks[2];
+    v3.set(cx0, cy0 + 0.17 * u - 0.06 * u, cz0).applyQuaternion(base.q);
+    ballGroup.position.copy(base.p).add(v3);
     ballGroup.scale.setScalar(0.17 * u);
-    ballGroup.quaternion.copy(gQ);
+    ballGroup.quaternion.copy(base.q);
     if (motion) ballGroup.quaternion.multiply(qB.setFromAxisAngle(AXIS_Y, t * 0.5));
     ballGroup.visible = true;
   }

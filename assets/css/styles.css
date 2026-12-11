@@ -755,7 +755,7 @@ a { color: inherit; }
   border-top: 2px solid rgba(245, 240, 230, .24);
   font: 500 12px/1 var(--font-mono); letter-spacing: .03em;
 }
-.foot__toggles { display: flex; flex-wrap: wrap; gap: 10px; }
+.foot__toggles { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
 .toggle {
   display: inline-flex; align-items: center; gap: 9px;
   padding: 9px 12px; border: 2px solid rgba(245, 240, 230, .4); border-radius: 999px;
