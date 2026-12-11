@@ -41,6 +41,8 @@
   renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
+  // Phones redraw the shadow map every other frame; a one-frame shadow lag is invisible.
+  if (lowPower) renderer.shadowMap.autoUpdate = false;
 
   var scene = new T.Scene();
   var camera = new T.PerspectiveCamera(30, 1, 40, 6000);
@@ -114,6 +116,7 @@
 
   /* ---------- the blocks ---------- */
   var MAX = 176;      // total instances
+  var BODY_COUNT = 61; // formations use blocks 0..60; 61..151 stay unused
   var DUST0 = 152;    // instances from here up are dust particles
 
   var geo = new T.BoxGeometry(2, 2, 2, 8, 8, 8);
@@ -146,6 +149,7 @@
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   mesh.frustumCulled = false;
+  mesh.count = BODY_COUNT;
   scene.add(mesh);
 
   // The basketball is the one rounded object: a low-poly sphere built from a
@@ -224,6 +228,8 @@
   var AXIS_Y = new T.Vector3(0, 1, 0);
   var v3 = new T.Vector3();
   var ZERO = new T.Vector3(0.001, 0.001, 0.001);
+  var ballOn = false;
+  var ballOff = new T.Vector3();
 
   function Block(i) {
     this.i = i;
@@ -569,13 +575,10 @@
     var cx0 = Math.cos(a0) * 0.8 * u;
     var cz0 = Math.sin(a0) * 0.52 * u;
     var cy0 = 0.12 * u + (motion ? 0.012 * u * (1 + Math.sin(t * 1.5)) : 0);
-    var base = blocks[2];
-    v3.set(cx0, cy0 + 0.17 * u - 0.06 * u, cz0).applyQuaternion(base.q);
-    ballGroup.position.copy(base.p).add(v3);
+    ballOff.set(cx0, cy0 + 0.17 * u - 0.06 * u, cz0);
     ballGroup.scale.setScalar(0.17 * u);
-    ballGroup.quaternion.copy(base.q);
-    if (motion) ballGroup.quaternion.multiply(qB.setFromAxisAngle(AXIS_Y, t * 0.5));
     ballGroup.visible = true;
+    ballOn = true;
   }
 
   /* ---------- 03 projects: three live scenes inside the project frames ---------- */
@@ -811,6 +814,7 @@
   /* ---------- frame ---------- */
   var introDone = false;
   var lastSend = 0;
+  var shadowTick = 0;
 
   function update(dt, t) {
     var st = App.state, motion = st.motion;
@@ -818,6 +822,7 @@
     var i, b;
 
     ballGroup.visible = false;
+    ballOn = false;
     if (st.active !== 'projects') setProject3d(false);
 
     // everything not used by the current formation collapses into the caret
@@ -893,10 +898,24 @@
 
     stepBlock(b0, dt, !motion);
     for (i = 1; i < DUST0; i++) stepBlock(blocks[i], dt, !motion);
-    for (i = 0; i < dust.length; i++) stepDust(dust[i], dt);
+    var dustAlive = false;
+    for (i = 0; i < dust.length; i++) {
+      stepDust(dust[i], dt);
+      if (dust[i].life > 0) dustAlive = true;
+    }
+    mesh.count = dustAlive ? MAX : BODY_COUNT;
+
+    // The ball rides the plinth as it is drawn this frame, not the previous one.
+    if (ballOn) {
+      var plinth = blocks[2];
+      ballGroup.position.copy(plinth.p).add(v3.copy(ballOff).applyQuaternion(plinth.q));
+      ballGroup.quaternion.copy(plinth.q);
+      if (motion) ballGroup.quaternion.multiply(qB.setFromAxisAngle(AXIS_Y, t * 0.5));
+    }
 
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    if (lowPower) renderer.shadowMap.needsUpdate = (shadowTick++ & 1) === 0;
     renderer.render(scene, camera);
   }
 

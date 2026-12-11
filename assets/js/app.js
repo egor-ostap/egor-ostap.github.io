@@ -198,12 +198,27 @@
   secs.forEach(function (s) { byId[s.id] = s; });
   var footer = { el: $('#footer'), top: 0, h: 0 };
 
+  // The word reveal moves the glyphs, but the line stays put. Subtract the
+  // reveal's translate so the caret slot is measured where the line will be.
+  function transformY(node) {
+    var tf = window.getComputedStyle(node).transform;
+    if (!tf || tf === 'none') return 0;
+    var m = tf.match(/matrix\(([^)]+)\)/);
+    if (!m) return 0;
+    var p = m[1].split(',');
+    return p.length === 6 ? parseFloat(p[5]) || 0 : 0;
+  }
   function lastTextRect(node) {
     if (!node) return null;
     var range = doc.createRange();
     range.selectNodeContents(node);
     var rects = range.getClientRects();
-    return rects.length ? rects[rects.length - 1] : null;
+    var r = rects.length ? rects[rects.length - 1] : null;
+    if (!r) return null;
+    var inners = node.querySelectorAll ? node.querySelectorAll('.w__i') : [];
+    var ty = inners.length ? transformY(inners[inners.length - 1]) : 0;
+    if (!ty) return r;
+    return { top: r.top - ty, bottom: r.bottom - ty, height: r.height, left: r.left, right: r.right, width: r.width };
   }
   function fixSlot(slot) {
     var host = slot.parentElement;
@@ -245,7 +260,6 @@
     });
     footer.top = footer.el.getBoundingClientRect().top + sy;
     footer.h = footer.el.offsetHeight;
-    fixHeadingSlots();
   }
 
   function setOrigin(s) {
@@ -623,6 +637,7 @@
     resplitHeadings();
     measureKickers();
     measure();
+    fixHeadingSlots();
     updateNav();
     applyMotion();
     applyWebGL();
@@ -638,21 +653,29 @@
     state.pointer.x = clamp(e.clientX / state.vw, 0, 1);
     state.pointer.y = clamp(e.clientY / state.vh, 0, 1);
   }, { passive: true });
-  window.addEventListener('resize', function () { measure(); measureKickers(); updateNav(); });
-  window.addEventListener('load', function () { measure(); measureKickers(); });
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    measure(); measureKickers(); updateNav();
+    // Phone address bars resize only the height; the headings wrap by width.
+    var w = window.innerWidth;
+    if (w !== lastW) { lastW = w; fixHeadingSlots(); }
+  });
+  window.addEventListener('load', function () { measure(); fixHeadingSlots(); measureKickers(); });
 
   applyMotion();
   applyWebGL();
   measure();
+  fixHeadingSlots();
   measureKickers();
   setCapability(0);
   if (window.SiteI18N) state.lang = window.SiteI18N.lang;
-  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { measureKickers(); measure(); });
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { measureKickers(); measure(); fixHeadingSlots(); });
 
   doc.addEventListener('DOMContentLoaded', function () {
     resplitHeadings();
     measureKickers();
     measure();
+    fixHeadingSlots();
     if (window.SiteI18N) state.lang = window.SiteI18N.lang;
     applyMotion();
     applyWebGL();
