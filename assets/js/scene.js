@@ -184,29 +184,30 @@
   });
   var seamBox = new T.BoxGeometry(1, 1, 1);
   function seamRing(plane) {
-    for (var k = 0; k < 8; k++) {
-      var a = (k / 8) * Math.PI * 2;
+    for (var k = 0; k < 12; k++) {
+      var a = (k / 12) * Math.PI * 2;
       var m = new T.Mesh(seamBox, seamMat);
       m.castShadow = true;
       m.receiveShadow = true;
       if (plane === 'xy') {
-        m.position.set(Math.cos(a), Math.sin(a), 0);
+        m.position.set(Math.cos(a) * 1.01, Math.sin(a) * 1.01, 0);
         m.rotation.z = a + Math.PI / 2;
-        m.scale.set(0.09, 0.024, 0.024);
+        m.scale.set(0.5, 0.05, 0.05);
       } else if (plane === 'xz') {
-        m.position.set(Math.cos(a), 0, Math.sin(a));
+        m.position.set(Math.cos(a) * 1.01, 0, Math.sin(a) * 1.01);
         m.rotation.y = a;
-        m.scale.set(0.024, 0.024, 0.09);
+        m.scale.set(0.05, 0.05, 0.5);
       } else {
-        m.position.set(0, Math.cos(a), Math.sin(a));
+        m.position.set(0, Math.cos(a) * 1.01, Math.sin(a) * 1.01);
         m.rotation.x = a + Math.PI / 2;
-        m.scale.set(0.024, 0.09, 0.024);
+        m.scale.set(0.05, 0.5, 0.05);
       }
       ballGroup.add(m);
     }
   }
   seamRing('xy');
   seamRing('xz');
+  seamRing('yz');
   ballGroup.visible = false;
   ballGroup.scale.setScalar(0.001);
   scene.add(ballGroup);
@@ -378,7 +379,7 @@
     put(B[6], x0, y1 - tk - lv / 2, 0, tk, lv, d, PAL.cobalt);
     put(B[7], x1 - L / 2, y1, 0, L, tk, d, PAL.cobalt);
     put(B[8], x1, y1 - tk - lv / 2, 0, tk, lv, d, PAL.cobalt);
-    put(B[9], r.x + r.w / 2, y1 + tk * 2.4, 0, tk * 2.4, tk * 2.4, tk * 2.4, PAL.vermilion, 0, 0, 0.785);
+    put(B[9], r.x + r.w / 2, y0 - tk * 1.2, 0, tk * 2.4, tk * 2.4, tk * 2.4, PAL.emerald, 0, 0, 0.785);
   }
 
   /* ---------- 00 hero ---------- */
@@ -549,6 +550,7 @@
       a = ABOUT_A[i];
       cx = Math.cos(a) * 0.8 * u;
       cz = Math.sin(a) * 0.52 * u;
+      if (i === 4) cx -= 0.16 * u; // give the clapperboard room on the left
       cy = 0.12 * u + (motion ? 0.012 * u * (1 + Math.sin(t * 1.5 + i)) : 0);
       oyaw = motion ? Math.sin(t * 0.9 + i) * 0.06 : 0;
       if (i === 5) oyaw += 0.55; // turn the rocket so its fins face the viewer
@@ -607,52 +609,50 @@
     return u;
   }
 
-  function sceneDocuments(r, t, st, motion, px, py) {
+  function sceneGovernment(r, t, st, motion, px, py) {
     var u = projectGroup(r, t, st, motion, px, py, 0);
     var B = blocks;
     var inst = !(r.y + r.h > -80 && r.y < VH + 80);
-    var age = projectPokeAge(0, t, motion, r.x + r.w / 2, r.y + r.h / 2, PAL.vermilion);
-    var jolt = pokeWave(age, 0, 0.65) * 0.12 * u;
-    var press = motion ? (Math.sin(t * 0.9 - 0.5) + 1) / 2 : 0.35;
-    var check = 0.85 + 0.15 * (motion ? Math.sin(t * 2.1) : 0.5);
-    var i, x;
+    var age = projectPokeAge(0, t, motion, r.x + r.w / 2, r.y + r.h / 2, PAL.cobalt);
+    var jolt = pokeWave(age, 0, 0.7) * 0.1 * u;
+    var br = motion ? 1 + Math.sin(t * 1.3) * 0.008 : 1;
+    var flagYaw = motion ? 0.15 + Math.sin(t * 2.2) * 0.12 : 0.15;
+    var gy = -0.15 * u, i, j;
+    putG(B[10], 0, -0.45 * u + gy + jolt, 0, 2.2 * u, 0.1 * u, 0.8 * u, PAL.paper);
+    putG(B[11], 0, -0.53 * u + gy + jolt, 0.5 * u, 1.7 * u, 0.05 * u, 0.2 * u, PAL.paper);
+    putG(B[12], 0, -0.58 * u + gy + jolt, 0.62 * u, 1.4 * u, 0.05 * u, 0.18 * u, PAL.paper);
+    var colsX = [-0.72, -0.24, 0.24, 0.72];
     for (i = 0; i < 4; i++) {
-      x = -0.9 * u + i * 0.6 * u;
-      putG(B[10 + i], x, jolt * 0.45 + (motion ? Math.sin(t * 0.8 + i) * 0.01 * u : 0), 0, 0.5 * u, 0.05 * u, 0.34 * u, PAL.paper);
+      putG(B[13 + i], colsX[i] * u, -0.1 * u + gy + jolt, 0, 0.16 * u * br, 0.62 * u, 0.18 * u, PAL.paper);
     }
-    var stampY = 0.4 * u - press * 0.28 * u + jolt * 0.1;
-    putG(B[14], 0.3 * u, stampY, 0.04 * u, 0.26 * u, 0.22 * u, 0.26 * u, PAL.vermilion);
-    putG(B[15], 0.3 * u, stampY + 0.17 * u, 0.04 * u, 0.1 * u, 0.12 * u, 0.1 * u, PAL.paper);
-    putG(B[16], 0.56 * u, 0.2 * u + jolt * 0.1, 0.12 * u, 0.08 * u, 0.24 * u * check, 0.06 * u, PAL.emerald, 0, 0, -0.65);
-    putG(B[17], 0.68 * u, 0.3 * u + jolt * 0.1, 0.12 * u, 0.08 * u, 0.34 * u * check, 0.06 * u, PAL.emerald, 0, 0, 0.65);
-    for (i = 0; i < 4; i++) {
-      putG(B[18 + i], 1.08 * u + (i % 2) * 0.04 * u, -0.18 * u + i * 0.055 * u, 0, 0.42 * u, 0.05 * u, 0.3 * u, PAL.paper, 0, 0, (i - 1.5) * 0.03);
-    }
-    for (var j = 0; j < 12; j++) B[10 + j].instant = inst;
+    putG(B[17], 0, 0.26 * u + gy + jolt, 0, 2.2 * u, 0.12 * u, 0.85 * u, PAL.cobalt);
+    putG(B[18], 0, 0.38 * u + gy + jolt, 0, 2.0 * u, 0.12 * u, 0.8 * u, PAL.paper);
+    putG(B[19], 0, 0.5 * u + gy + jolt, 0, 1.4 * u, 0.12 * u, 0.7 * u, PAL.paper);
+    putG(B[20], 0, 0.62 * u + gy + jolt, 0, 0.8 * u, 0.12 * u, 0.6 * u, PAL.paper);
+    putG(B[21], 0, 0.74 * u + gy + jolt, 0, 0.3 * u, 0.12 * u, 0.5 * u, PAL.paper);
+    putG(B[22], 0, -0.36 * u + gy + jolt, 0.12 * u, 0.3 * u, 0.4 * u, 0.06 * u, PAL.ink);
+    putG(B[23], 0, 0.95 * u + gy + jolt, 0, 0.05 * u, 0.32 * u, 0.05 * u, PAL.ink);
+    putG(B[24], 0.16 * u, 1.0 * u + gy + jolt, 0, 0.28 * u, 0.16 * u, 0.04 * u, PAL.sun, flagYaw);
+    for (j = 0; j < 15; j++) B[10 + j].instant = inst;
   }
 
   function sceneShield(r, t, st, motion, px, py) {
     var u = projectGroup(r, t, st, motion, px, py, 1);
     var B = blocks;
     var inst = !(r.y + r.h > -80 && r.y < VH + 80);
-    var age = projectPokeAge(1, t, motion, r.x + r.w / 2, r.y + r.h / 2, PAL.emerald);
+    var age = projectPokeAge(1, t, motion, r.x + r.w / 2, r.y + r.h / 2, PAL.pink);
     var jolt = pokeWave(age, 0, 0.7);
-    var br = motion ? 1 + Math.sin(t * 1.5) * 0.012 : 1;
-    var s = 0.34 * u * br;
-    var z = jolt * 0.12 * u;
-    var y = jolt * 0.03 * u;
-    var cols = [PAL.pink, PAL.paper, PAL.pink, PAL.paper, PAL.pink, PAL.paper, PAL.pink, PAL.paper, PAL.pink];
-    var rows = [[0.3, [-0.36, 0, 0.36]], [0.08, [-0.36, 0, 0.36]], [-0.14, [-0.18, 0.18]], [-0.34, [0]]];
-    var k = 0, i, j;
-    for (i = 0; i < rows.length; i++) {
-      for (j = 0; j < rows[i][1].length; j++) {
-        putG(B[24 + k], rows[i][1][j] * u, rows[i][0] * u + y, z, s, s, 0.18 * u, cols[k]);
-        k++;
-      }
+    var br = motion ? 1 + Math.sin(t * 1.5) * 0.008 : 1;
+    var z = jolt * 0.12 * u, y = jolt * 0.03 * u;
+    var rows = [[0.34, 1.2], [0.08, 1.0], [-0.18, 0.7], [-0.44, 0.4]];
+    var i, j;
+    for (i = 0; i < 4; i++) {
+      putG(B[24 + i], 0, rows[i][0] * u + y, z, rows[i][1] * u * br, 0.26 * u * br, 0.2 * u, PAL.pink);
     }
-    putG(B[33], -0.1 * u, -0.02 * u + y, 0.14 * u + z, 0.1 * u, 0.26 * u * br, 0.06 * u, PAL.emerald, 0, 0, -0.65);
-    putG(B[34], 0.08 * u, 0.08 * u + y, 0.14 * u + z, 0.1 * u, 0.36 * u * br, 0.06 * u, PAL.emerald, 0, 0, 0.65);
-    for (var q = 0; q < 11; q++) B[24 + q].instant = inst;
+    var cp = motion ? 1 + Math.sin(t * 2.1) * 0.03 : 1;
+    putG(B[28], 0, -0.05 * u + y, 0.12 * u + z, 0.12 * u, 0.52 * u * cp, 0.06 * u, PAL.emerald);
+    putG(B[29], 0, -0.05 * u + y, 0.13 * u + z, 0.4 * u, 0.12 * u * cp, 0.06 * u, PAL.emerald);
+    for (j = 0; j < 6; j++) B[24 + j].instant = inst;
   }
 
   function sceneSteps(r, t, st, motion, px, py) {
@@ -688,7 +688,7 @@
     for (var i = 0; i < 3; i++) {
       var s = App.stage('project-' + i);
       if (!s || s.w <= 0) continue;
-      if (i === 0) sceneDocuments(s, t, st, motion, px, py);
+      if (i === 0) sceneGovernment(s, t, st, motion, px, py);
       else if (i === 1) sceneShield(s, t, st, motion, px, py);
       else sceneSteps(s, t, st, motion, px, py);
     }

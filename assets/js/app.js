@@ -214,7 +214,7 @@
     var hr = host.getBoundingClientRect();
     var sh = slot.offsetHeight || parseFloat(window.getComputedStyle(slot).height) || 0;
     slot.style.position = 'absolute';
-    slot.style.left = (r.right - hr.left + 2) + 'px';
+    slot.style.left = (r.right - hr.left + 10) + 'px';
     slot.style.top = (r.top - hr.top + Math.max(0, (r.height - sh) / 2)) + 'px';
   }
   function fixHeadingSlots() {
