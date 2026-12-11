@@ -457,8 +457,15 @@
   function updateWall() {
     var s = byId.why, vh = state.vh;
     if (!s) return;
-    var start = s.stageTop - vh * 0.3;
-    var end = Math.min(s.top + s.h - vh, s.top + s.sideTop + s.sideH - s.stickyTop - vh * 0.1);
+    var start, end;
+    if (state.vw <= 960) {
+      var scopeTop = scopeEl.getBoundingClientRect().top + state.scrollY;
+      start = scopeTop - vh * 0.85;
+      end = scopeTop - vh * 0.25;
+    } else {
+      start = s.stageTop - vh * 0.3;
+      end = Math.min(s.top + s.h - vh, s.top + s.sideTop + s.sideH - s.stickyTop - vh * 0.1);
+    }
     state.wall.p = end > start + 1 ? clamp((state.scrollY - start) / (end - start), 0, 1) : (state.scrollY >= start ? 1 : 0);
     var p = state.wall.p, ex = state.wall.extras;
     if (p === lastP && ex === lastExtras) return;
@@ -482,15 +489,16 @@
     hintEl.disabled = p < 0.9 || ex === 0;
   }
 
-  function deleteExtra() {
-    if (state.active !== 'why' || state.wall.p < 0.9 || state.wall.extras <= 0) return false;
+  function deleteExtra(force) {
+    if (!force && state.active !== 'why') return false;
+    if (state.wall.p < 0.9 || state.wall.extras <= 0) return false;
     state.wall.extras--;
     state.wall.popIndex = 5 - state.wall.extras - 1;
     state.wall.popSerial++;
     updateWall();
     return true;
   }
-  hintEl.addEventListener('click', deleteExtra);
+  hintEl.addEventListener('click', function () { deleteExtra(true); });
 
   doc.addEventListener('keydown', function (e) {
     if (e.key !== 'Backspace' || e.metaKey || e.ctrlKey || e.altKey) return;
